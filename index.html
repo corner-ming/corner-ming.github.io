@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>corner-ming — Android Developer</title>
+  <meta name="description" content="Independent Android developer creating minimal, local-first utility apps including Xiaoming Ledger." />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #111318;
+      --muted: #5c6370;
+      --line: #e4e7ec;
+      --accent: #ff5a1f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d0f12;
+        --surface: #15181e;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --line: #252a34;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 40px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: var(--text);
+      color: var(--surface);
+    }
+    .hero { margin-bottom: 36px; }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1.18;
+      margin: 0 0 12px;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0;
+    }
+    .section-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .apps {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .card-body { max-width: 520px; }
+    .card h2 {
+      font-size: 17px;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .contact {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span><span>corner-ming</span></div>
+      <div class="lang-toggle" role="tablist" aria-label="Language">
+        <button id="btnZh" class="active" onclick="setLang('zh')">繁體中文</button>
+        <button id="btnEn" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <main id="contentZh">
+      <section class="hero">
+        <div class="eyebrow">Independent Android Developer</div>
+        <h1>專注於極簡、實用、<br />離線本機優先的 Android 應用。</h1>
+        <p class="subtitle">這裡是 corner-ming 的開發者官方網站，彙整已發布與開發中的應用程式、隱私權政策與支援聯絡管道。</p>
+      </section>
+
+      <div class="section-title">Applications</div>
+      <section class="apps">
+        <article class="card">
+          <div class="card-body">
+            <h2>小明記帳 · Xiaoming Ledger</h2>
+            <p>極簡日常記帳與資產管理應用，支援離線本機優先、無廣告、多帳本／多幣別帳戶與台灣電子發票 QR 掃描對獎。</p>
+          </div>
+          <div class="links">
+            <a href="https://corner-ming.github.io/xiaoming-ledger-releases/">產品首頁</a>
+            <a href="https://corner-ming.github.io/xiaoming-ledger-releases/privacy.html">隱私權政策</a>
+            <a href="https://corner-ming.github.io/xiaoming-ledger-releases/terms.html">服務條款</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <h2>EinkFloatBall</h2>
+            <p>專為 6 吋電子紙閱讀器設計的極簡懸浮球快捷工具。</p>
+          </div>
+          <div class="links">
+            <a href="https://github.com/corner-ming/EinkFloatBall-xiaomi-6-inch-e-reader" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <h2>E-Ink News Reader</h2>
+            <p>通用型 Android 8.0+ 電子紙閱讀器輕量新聞閱讀器。</p>
+          </div>
+          <div class="links">
+            <a href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="contact">
+        <span>聯絡與問題回報</span>
+        <div class="links">
+          <a href="https://github.com/corner-ming" target="_blank" rel="noopener">GitHub Profile</a>
+          <a href="https://github.com/corner-ming/xiaoming-ledger-releases/issues" target="_blank" rel="noopener">Support Issues</a>
+        </div>
+      </section>
+    </main>
+
+    <main id="contentEn" class="hidden">
+      <section class="hero">
+        <div class="eyebrow">Independent Android Developer</div>
+        <h1>Minimal, practical,<br />local-first Android applications.</h1>
+        <p class="subtitle">Official developer homepage for corner-ming, featuring released Android apps, privacy policies, and support links.</p>
+      </section>
+
+      <div class="section-title">Applications</div>
+      <section class="apps">
+        <article class="card">
+          <div class="card-body">
+            <h2>Xiaoming Ledger (小明記帳)</h2>
+            <p>Minimal everyday expense tracker and asset manager: local-first, ad-free, multi-book &amp; multi-currency, with e-invoice QR scanning.</p>
+          </div>
+          <div class="links">
+            <a href="https://corner-ming.github.io/xiaoming-ledger-releases/">App Page</a>
+            <a href="https://corner-ming.github.io/xiaoming-ledger-releases/privacy.html">Privacy Policy</a>
+            <a href="https://corner-ming.github.io/xiaoming-ledger-releases/terms.html">Terms</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <h2>EinkFloatBall</h2>
+            <p>Lightweight floating assistive ball built for 6-inch E-Ink e-readers.</p>
+          </div>
+          <div class="links">
+            <a href="https://github.com/corner-ming/EinkFloatBall-xiaomi-6-inch-e-reader" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <h2>E-Ink News Reader</h2>
+            <p>Clean news reader tailored for Android 8.0+ E-Ink devices.</p>
+          </div>
+          <div class="links">
+            <a href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="contact">
+        <span>Contact &amp; Support</span>
+        <div class="links">
+          <a href="https://github.com/corner-ming" target="_blank" rel="noopener">GitHub Profile</a>
+          <a href="https://github.com/corner-ming/xiaoming-ledger-releases/issues" target="_blank" rel="noopener">Support Issues</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 corner-ming</span>
+      <span>Independent Android Apps</span>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const zh = lang === 'zh';
+      document.getElementById('contentZh').classList.toggle('hidden', !zh);
+      document.getElementById('contentEn').classList.toggle('hidden', zh);
+      document.getElementById('btnZh').classList.toggle('active', zh);
+      document.getElementById('btnEn').classList.toggle('active', !zh);
+      document.documentElement.lang = zh ? 'zh-Hant' : 'en';
+    }
+  </script>
+</body>
+</html>
