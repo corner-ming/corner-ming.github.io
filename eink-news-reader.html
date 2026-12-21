@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>墨水新聞（EinkNews）— Android 墨水屏極簡新聞閱讀器</title>
-  <meta name="description" content="專為 Android 8.0+ 墨水屏電子書閱讀器打造的超輕量（約 60 KB）、無廣告、免 Root 極簡新聞閱讀器。" />
+  <meta name="description" content="專為 Android 8.0+ 墨水屏電子書閱讀器打造的超輕量（約 60 KB）、無廣告、免 Root 極簡新聞閱讀器，支援模擬 256 灰階、5 段標題字級、離線快取與自訂 RSS。" />
   <link rel="canonical" href="https://corner-ming.github.io/eink-news-reader.html" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23464540'/%3E%3Crect x='14' y='14' width='36' height='36' rx='4' fill='%23F3F1EA'/%3E%3Crect x='20' y='22' width='16' height='4' fill='%231C1C1B'/%3E%3Cline x1='20' y1='32' x2='44' y2='32' stroke='%231C1C1B' stroke-width='2'/%3E%3Cline x1='20' y1='40' x2='38' y2='40' stroke='%231C1C1B' stroke-width='2'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="墨水新聞（EinkNews）— Android 墨水屏極簡新聞閱讀器" />
-  <meta property="og:description" content="約 60 KB 超輕量、無廣告、免 Root、純黑白零殘影，內建 10 個新聞頻道與自訂 RSS。" />
+  <meta property="og:description" content="v1.1 · 約 60 KB 超輕量、無廣告、免 Root，新增模擬 256 灰階抖動、5 段字級排版與離線快取。" />
   <meta property="og:url" content="https://corner-ming.github.io/eink-news-reader.html" />
   <style>
     :root {
@@ -70,7 +70,7 @@
     .hero-eyebrow { font-family: var(--serif-en); font-style: italic; font-size: 18px; color: var(--subtle); margin-bottom: 14px; }
     .hero h1 { font-family: var(--serif-zh); font-weight: 500; font-size: clamp(34px, 5vw, 54px); line-height: 1.18; letter-spacing: 0.03em; margin: 0 0 18px; }
     .hero.en h1 { font-family: var(--serif-en); font-size: clamp(40px, 5.6vw, 64px); letter-spacing: -0.015em; }
-    .hero-desc { font-size: 14.5px; color: var(--muted); max-width: 480px; margin: 0 0 28px; }
+    .hero-desc { font-size: 14.5px; color: var(--muted); max-width: 500px; margin: 0 0 28px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 22px; font-size: 13.5px; }
     .text-link { text-decoration: none; color: var(--text); padding-bottom: 3px; border-bottom: 1px solid var(--line-strong); }
     .text-link:hover { border-color: var(--accent); color: var(--accent); }
@@ -123,7 +123,7 @@
       <div>
         <div class="hero-eyebrow">Android 8.0+ · ~60 KB · v1.1 · Ad-Free</div>
         <h1 id="heroTitle">墨水新聞</h1>
-        <p class="hero-desc" id="heroDesc">專為 Android 墨水屏電子書閱讀器打造的超輕量（約 60 KB）、無廣告、免 Root 極簡新聞閱讀器。純黑白零動畫排版，支援一鍵與音量鍵翻頁、10 個內建頻道與自訂 RSS。</p>
+        <p class="hero-desc" id="heroDesc">專為 Android 墨水屏電子書閱讀器打造的超輕量（約 60 KB）、無廣告、免 Root 極簡新聞閱讀器。支援純黑白零動畫翻頁、模擬 256 灰階照片抖動、5 段標題字級排版、離線快取與自訂 RSS 管理。</p>
         <div class="hero-actions">
           <a class="text-link" id="ctaDownload" href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK/releases/latest" target="_blank" rel="noopener">下載 v1.1 APK</a>
           <a class="text-link subtle" href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK" target="_blank" rel="noopener">GitHub 專案頁</a>
@@ -143,7 +143,7 @@
           <line x1="334" y1="216" x2="434" y2="216" stroke="#1c1c1b" stroke-opacity="0.3" stroke-width="1.5" />
           <line x1="164" y1="276" x2="476" y2="276" stroke="#1c1c1b" stroke-opacity="0.2" stroke-width="1.5" />
           <line x1="164" y1="296" x2="396" y2="296" stroke="#1c1c1b" stroke-opacity="0.16" stroke-width="1.5" />
-          <text x="48" y="368" fill="#f3f1ea" fill-opacity="0.5" font-family="Georgia, serif" font-style="italic" font-size="14">EinkNews — Pure Monochrome Reader</text>
+          <text x="48" y="368" fill="#f3f1ea" fill-opacity="0.5" font-family="Georgia, serif" font-style="italic" font-size="14">EinkNews v1.1 — 256-Level Dither &amp; Pure Monochrome</text>
         </svg>
       </div>
     </section>
@@ -168,8 +168,18 @@
         </div>
         <div class="feature-row">
           <span class="feature-num">04</span>
-          <strong data-zh="自訂字體與 RSS" data-en="Custom Fonts & RSS">自訂字體與 RSS</strong>
-          <p data-zh="自動掃描 /sdcard/Fonts/ 字體檔，支援關鍵字搜尋、自訂 RSS 訂閱與離線收藏。" data-en="Loads custom .ttf/.otf/.ttc fonts from /sdcard/Fonts/, with search, custom RSS, and offline bookmarks.">自動掃描 /sdcard/Fonts/ 字體檔，支援關鍵字搜尋、自訂 RSS 訂閱與離線收藏。</p>
+          <strong data-zh="自訂字體與 RSS 管理" data-en="Custom Fonts & RSS">自訂字體與 RSS 管理</strong>
+          <p data-zh="自動掃描 /sdcard/Fonts/ 字體檔，支援關鍵字搜尋、新增與點選刪除自訂 RSS 頻道。" data-en="Loads custom .ttf/.otf/.ttc fonts from /sdcard/Fonts/, with search and full custom RSS management.">自動掃描 /sdcard/Fonts/ 字體檔，支援關鍵字搜尋、新增與點選刪除自訂 RSS 頻道。</p>
+        </div>
+        <div class="feature-row">
+          <span class="feature-num">05</span>
+          <strong data-zh="模擬 256 灰階顯示" data-en="Simulated 256 Grayscale">模擬 256 灰階顯示</strong>
+          <p data-zh="內文頁一鍵開啟模擬 256 灰階抖動渲染，讓新聞照片與配圖在 16 階墨水屏上呈現更細膩層次。" data-en="One-tap simulated 256-level grayscale dithering for smoother photos on 16-level E-Ink panels.">內文頁一鍵開啟模擬 256 灰階抖動渲染，讓新聞照片與配圖在 16 階墨水屏上呈現更細膩層次。</p>
+        </div>
+        <div class="feature-row">
+          <span class="feature-num">06</span>
+          <strong data-zh="5 段字級與離線快取" data-en="Typography & Offline Cache">5 段字級與離線快取</strong>
+          <p data-zh="支援主頁標題 5 段字體大小（小～超大）、內文 A− / A+ 即時縮放、背景更新快取與離線收藏閱讀。" data-en="Five home headline sizes, instant A−/A+ article scaling, background caching, and offline bookmarks.">支援主頁標題 5 段字體大小（小～超大）、內文 A− / A+ 即時縮放、背景更新快取與離線收藏閱讀。</p>
         </div>
       </div>
     </section>
@@ -210,7 +220,7 @@
 
     <footer>
       <span id="footerCopy">© 2026 玉米先生 · 墨水新聞</span>
-      <span>Android 8.0+ · E-Ink</span>
+      <span>Android 8.0+ · E-Ink · v1.1</span>
     </footer>
   </div>
 
@@ -229,8 +239,8 @@
       document.getElementById('hero').classList.toggle('en', !zh);
       document.getElementById('heroTitle').textContent = zh ? '墨水新聞' : 'EinkNews';
       document.getElementById('heroDesc').textContent = zh
-        ? '專為 Android 墨水屏電子書閱讀器打造的超輕量（約 60 KB）、無廣告、免 Root 極簡新聞閱讀器。純黑白零動畫排版，支援一鍵與音量鍵翻頁、10 個內建頻道與自訂 RSS。'
-        : 'Ultra-lightweight (~60 KB), ad-free, root-free news reader built for Android 8.0+ E-Ink e-readers. Pure monochrome paging, 10 built-in channels, and custom RSS.';
+        ? '專為 Android 墨水屏電子書閱讀器打造的超輕量（約 60 KB）、無廣告、免 Root 極簡新聞閱讀器。支援純黑白零動畫翻頁、模擬 256 灰階照片抖動、5 段標題字級排版、離線快取與自訂 RSS 管理。'
+        : 'Ultra-lightweight (~60 KB), ad-free, root-free news reader for Android 8.0+ E-Ink e-readers, featuring simulated 256-level grayscale dithering, 5 headline sizes, background offline cache, and custom RSS management.';
       document.getElementById('ctaDownload').textContent = zh ? '下載 v1.1 APK' : 'Download v1.1 APK';
       document.getElementById('featuresLabel').textContent = zh ? '核心特色' : 'Highlights';
       document.getElementById('channelsLabel').textContent = zh ? '內建頻道' : 'Built-in Feeds';
