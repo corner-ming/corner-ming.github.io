@@ -690,9 +690,148 @@
       font-size: 13.5px;
     }
     .hidden { display: none !important; }
+
+    /* Interactive Motion & Editorial Polish */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 90;
+      transition: width 0.08s linear;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .plate-link {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Minimalist Memory Match Mini-Game */
+    .game-section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .game-section { grid-template-columns: 1fr; gap: 24px; padding: 52px 0; }
+    }
+    .game-stats {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      margin-top: 14px;
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .game-stats strong {
+      color: var(--text);
+      font-weight: 500;
+      font-style: normal;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      margin-left: 4px;
+    }
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 560px;
+    }
+    @media (max-width: 520px) {
+      .memory-grid { gap: 8px; }
+    }
+    .mem-card {
+      aspect-ratio: 4 / 3;
+      perspective: 700px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .mem-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mem-card.flipped .mem-inner,
+    .mem-card.matched .mem-inner {
+      transform: rotateY(180deg);
+    }
+    .mem-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+    }
+    .mem-front {
+      background: var(--surface);
+      color: var(--subtle);
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 15px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .mem-card:hover .mem-front {
+      border-color: var(--line-strong);
+      background: var(--bg-elev);
+    }
+    .mem-back {
+      transform: rotateY(180deg);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: var(--serif-en);
+      font-size: 26px;
+      letter-spacing: 0.04em;
+    }
+    .mem-card.matched .mem-back {
+      border-color: rgba(184, 74, 39, 0.45);
+      color: var(--accent);
+    }
+    .game-msg {
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+      min-height: 22px;
+    }
+    .game-reset {
+      margin-top: 10px;
+      border: 0;
+      background: transparent;
+      padding: 0 0 2px;
+      border-bottom: 1px solid var(--line-strong);
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .game-reset:hover { color: var(--accent); border-color: var(--accent); }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <div class="nav-shell">
     <nav class="nav" id="topNav" aria-label="Primary navigation">
       <a class="brand" id="brandLogo" href="#top"><span class="brand-mark"></span><span id="brandText">玉米先生</span></a>
@@ -853,6 +992,23 @@
           <strong data-zh="克制的排版美學" data-en="Editorial Restraint">克制的排版美學</strong>
           <p data-zh="減少多餘裝飾與干擾，保留呼吸感，讓資訊本身說話。" data-en="Generous whitespace and quiet typography so the content stays in focus.">減少多餘裝飾與干擾，保留呼吸感，讓資訊本身說話。</p>
         </div>
+      </div>
+    </section>
+
+    <!-- Editorial Archive Match Mini-Game -->
+    <section class="game-section reveal" id="arcade">
+      <div>
+        <div class="notes-label" id="gameLabel">圖錄配對</div>
+        <p style="font-size:13px; color:var(--muted); margin:10px 0 0;" id="gameHint">翻開兩張相同的極簡幾何符號，挑戰最少步數完成收藏。</p>
+        <div class="game-stats">
+          <span><span id="movesLbl">Steps</span><strong id="moveCount">0</strong></span>
+          <span><span id="bestLbl">Best</span><strong id="bestCount">—</strong></span>
+        </div>
+        <button class="game-reset" type="button" id="gameResetBtn" onclick="initMemoryGame()">重新洗牌</button>
+      </div>
+      <div>
+        <div class="memory-grid" id="memoryGrid" aria-label="Memory match mini-game"></div>
+        <div class="game-msg" id="gameMsg"></div>
       </div>
     </section>
 
@@ -1077,11 +1233,106 @@
 
     window.addEventListener('scroll', () => {
       document.getElementById('topNav').classList.toggle('scrolled', window.scrollY > 18);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+      document.getElementById('scrollProgress').style.width = pct + '%';
     }, { passive: true });
 
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape' && currentWorkKey) closeModal();
     });
+
+    // Subtle scroll-reveal animation
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.work, .notes, .contact, .reveal').forEach(el => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+
+    // Gentle 3D tilt on geometric plates
+    document.querySelectorAll('.plate-link').forEach(plate => {
+      plate.addEventListener('mousemove', e => {
+        const r = plate.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        plate.style.transform = `perspective(900px) rotateY(${(x * 5).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg)`;
+      });
+      plate.addEventListener('mouseleave', () => {
+        plate.style.transform = '';
+      });
+    });
+
+    // Editorial Memory Match Mini-Game
+    const SYMBOLS = ['◉', '◈', '◇', '▣', '△', '◎'];
+    let memFlipped = [];
+    let memMoves = 0;
+    let memMatched = 0;
+    let memLock = false;
+
+    function initMemoryGame() {
+      const grid = document.getElementById('memoryGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      memFlipped = [];
+      memMoves = 0;
+      memMatched = 0;
+      memLock = false;
+      document.getElementById('moveCount').textContent = '0';
+      document.getElementById('gameMsg').textContent = '';
+      const best = localStorage.getItem('mrcorn_mem_best');
+      document.getElementById('bestCount').textContent = best ? best : '—';
+
+      const deck = [...SYMBOLS, ...SYMBOLS].sort(() => Math.random() - 0.5);
+      deck.forEach((sym, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mem-card';
+        btn.dataset.sym = sym;
+        btn.setAttribute('aria-label', 'Card ' + (i + 1));
+        btn.innerHTML = `<div class="mem-inner"><div class="mem-face mem-front">${String(i + 1).padStart(2, '0')}</div><div class="mem-face mem-back">${sym}</div></div>`;
+        btn.onclick = () => flipCard(btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function flipCard(card) {
+      if (memLock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+      card.classList.add('flipped');
+      memFlipped.push(card);
+      if (memFlipped.length === 2) {
+        memMoves++;
+        document.getElementById('moveCount').textContent = String(memMoves);
+        const [a, b] = memFlipped;
+        if (a.dataset.sym === b.dataset.sym) {
+          a.classList.add('matched');
+          b.classList.add('matched');
+          memFlipped = [];
+          memMatched++;
+          if (memMatched === SYMBOLS.length) {
+            const best = parseInt(localStorage.getItem('mrcorn_mem_best') || '999', 10);
+            if (memMoves < best) {
+              localStorage.setItem('mrcorn_mem_best', String(memMoves));
+              document.getElementById('bestCount').textContent = String(memMoves);
+            }
+            document.getElementById('gameMsg').textContent = currentLang === 'zh'
+              ? `完成典藏配對，共 ${memMoves} 步。`
+              : `Archive complete in ${memMoves} moves.`;
+          }
+        } else {
+          memLock = true;
+          setTimeout(() => {
+            a.classList.remove('flipped');
+            b.classList.remove('flipped');
+            memFlipped = [];
+            memLock = false;
+          }, 560);
+        }
+      }
+    }
+
+    initMemoryGame();
   </script>
 </body>
 </html>
