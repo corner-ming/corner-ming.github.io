@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>墨水新聞（EinkNews）— Android 墨水屏極簡新聞閱讀器</title>
-  <meta name="description" content="專為 Android 8.0+ 墨水屏電子書閱讀器打造的超輕量（約 40 KB）、無廣告、免 Root 極簡新聞閱讀器。" />
+  <meta name="description" content="專為 Android 8.0+ 墨水屏電子書閱讀器打造的超輕量（約 60 KB）、無廣告、免 Root 極簡新聞閱讀器。" />
   <link rel="canonical" href="https://corner-ming.github.io/eink-news-reader.html" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23464540'/%3E%3Crect x='14' y='14' width='36' height='36' rx='4' fill='%23F3F1EA'/%3E%3Crect x='20' y='22' width='16' height='4' fill='%231C1C1B'/%3E%3Cline x1='20' y1='32' x2='44' y2='32' stroke='%231C1C1B' stroke-width='2'/%3E%3Cline x1='20' y1='40' x2='38' y2='40' stroke='%231C1C1B' stroke-width='2'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="墨水新聞（EinkNews）— Android 墨水屏極簡新聞閱讀器" />
-  <meta property="og:description" content="約 40 KB 超輕量、無廣告、免 Root、純黑白零殘影，內建 10 個新聞頻道與自訂 RSS。" />
+  <meta property="og:description" content="約 60 KB 超輕量、無廣告、免 Root、純黑白零殘影，內建 10 個新聞頻道與自訂 RSS。" />
   <meta property="og:url" content="https://corner-ming.github.io/eink-news-reader.html" />
   <style>
     :root {
@@ -121,11 +121,11 @@
   <div class="container">
     <section class="hero" id="hero">
       <div>
-        <div class="hero-eyebrow">Android 8.0+ · ~40 KB · Ad-Free</div>
+        <div class="hero-eyebrow">Android 8.0+ · ~60 KB · v1.1 · Ad-Free</div>
         <h1 id="heroTitle">墨水新聞</h1>
-        <p class="hero-desc" id="heroDesc">專為 Android 墨水屏電子書閱讀器打造的超輕量（約 40 KB）、無廣告、免 Root 極簡新聞閱讀器。純黑白零動畫排版，支援一鍵與音量鍵翻頁、10 個內建頻道與自訂 RSS。</p>
+        <p class="hero-desc" id="heroDesc">專為 Android 墨水屏電子書閱讀器打造的超輕量（約 60 KB）、無廣告、免 Root 極簡新聞閱讀器。純黑白零動畫排版，支援一鍵與音量鍵翻頁、10 個內建頻道與自訂 RSS。</p>
         <div class="hero-actions">
-          <a class="text-link" id="ctaDownload" href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK/releases/latest" target="_blank" rel="noopener">下載 v1.0 APK</a>
+          <a class="text-link" id="ctaDownload" href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK/releases/latest" target="_blank" rel="noopener">下載 v1.1 APK</a>
           <a class="text-link subtle" href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK" target="_blank" rel="noopener">GitHub 專案頁</a>
         </div>
       </div>
@@ -229,9 +229,9 @@
       document.getElementById('hero').classList.toggle('en', !zh);
       document.getElementById('heroTitle').textContent = zh ? '墨水新聞' : 'EinkNews';
       document.getElementById('heroDesc').textContent = zh
-        ? '專為 Android 墨水屏電子書閱讀器打造的超輕量（約 40 KB）、無廣告、免 Root 極簡新聞閱讀器。純黑白零動畫排版，支援一鍵與音量鍵翻頁、10 個內建頻道與自訂 RSS。'
-        : 'Ultra-lightweight (~40 KB), ad-free, root-free news reader built for Android 8.0+ E-Ink e-readers. Pure monochrome paging, 10 built-in channels, and custom RSS.';
-      document.getElementById('ctaDownload').textContent = zh ? '下載 v1.0 APK' : 'Download v1.0 APK';
+        ? '專為 Android 墨水屏電子書閱讀器打造的超輕量（約 60 KB）、無廣告、免 Root 極簡新聞閱讀器。純黑白零動畫排版，支援一鍵與音量鍵翻頁、10 個內建頻道與自訂 RSS。'
+        : 'Ultra-lightweight (~60 KB), ad-free, root-free news reader built for Android 8.0+ E-Ink e-readers. Pure monochrome paging, 10 built-in channels, and custom RSS.';
+      document.getElementById('ctaDownload').textContent = zh ? '下載 v1.1 APK' : 'Download v1.1 APK';
       document.getElementById('featuresLabel').textContent = zh ? '核心特色' : 'Highlights';
       document.getElementById('channelsLabel').textContent = zh ? '內建頻道' : 'Built-in Feeds';
       document.getElementById('paletteLabel').textContent = zh ? '視覺色票' : 'Color Palette';
