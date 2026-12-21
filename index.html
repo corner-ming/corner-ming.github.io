@@ -4,23 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Ch2cqm7nacjrvA67-oLEMy_ZHy-iGkSYEBMf6f2EGeg" />
-  <title>玉米先生 — Android 開發者</title>
-  <meta name="description" content="玉米先生 — 獨立 Android 開發者，打造極簡、離線本機優先的實用工具，包含小明記帳與電子紙閱讀器輔助應用。" />
+  <title>玉米先生 — 獨立 Android 開發者</title>
+  <meta name="description" content="玉米先生 — 獨立 Android 開發者。打造安靜、離線本機優先、無廣告的日常工具與個人作品典藏，包含小明記帳與電子紙閱讀器輔助應用。" />
   <link rel="canonical" href="https://corner-ming.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111318'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ff5a1f'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231C1C1B'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23C2522B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="玉米先生 — Android 開發者" />
-  <meta property="og:description" content="玉米先生打造極簡、離線本機優先的 Android 實用工具，包含小明記帳。" />
+  <meta property="og:title" content="玉米先生 — 獨立 Android 開發者" />
+  <meta property="og:description" content="安靜、離線本機優先、無廣告的 Android 作品典藏。" />
   <meta property="og:url" content="https://corner-ming.github.io/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="玉米先生 — Android 開發者" />
-  <meta name="twitter:description" content="Mr. Corn (corner-ming) — Minimal, local-first Android applications including Xiaoming Ledger." />
+  <meta name="twitter:title" content="Mr.corn — Independent Android Developer" />
+  <meta name="twitter:description" content="Minimal, local-first, ad-free Android applications by Mr.corn." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "玉米先生",
-    "alternateName": "corner-ming",
+    "alternateName": "Mr.corn",
     "url": "https://corner-ming.github.io/",
     "email": "mailto:drcorncorp@gmail.com",
     "sameAs": ["https://github.com/corner-ming"]
@@ -28,634 +31,1045 @@
   </script>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --surface-soft: #eef0f4;
-      --text: #111318;
-      --muted: #5c6370;
-      --subtle: #858d9b;
-      --line: #e4e7ec;
-      --accent: #ff5a1f;
-      --accent-soft: rgba(255, 90, 31, 0.1);
-      --green: #16a34a;
-      --green-soft: rgba(22, 163, 74, 0.12);
+      --bg: #f6f5f0;
+      --bg-elev: #fbfaf6;
+      --surface: #efede6;
+      --text: #1c1c1b;
+      --muted: #5f5d57;
+      --subtle: #8b8880;
+      --line: rgba(28, 28, 27, 0.11);
+      --line-strong: rgba(28, 28, 27, 0.22);
+      --accent: #b84a27;
+      --glass-bg: rgba(246, 245, 240, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-shadow: 0 10px 36px rgba(20, 19, 16, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      --modal-backdrop: rgba(246, 245, 240, 0.84);
+      --active-pill: rgba(28, 28, 27, 0.075);
+      --serif-zh: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+      --serif-en: "Cormorant Garamond", "Baskerville", Georgia, serif;
+      --sans: "Inter", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0c0e12;
-        --surface: #14171d;
-        --surface-soft: #1b2029;
-        --text: #f3f4f6;
-        --muted: #9ca3af;
-        --subtle: #6b7280;
-        --line: #232833;
-        --accent-soft: rgba(255, 90, 31, 0.14);
-        --green: #4ade80;
-        --green-soft: rgba(74, 222, 128, 0.12);
+        --bg: #111110;
+        --bg-elev: #171715;
+        --surface: #1e1e1b;
+        --text: #eceae3;
+        --muted: #a3a097;
+        --subtle: #6f6c64;
+        --line: rgba(236, 234, 227, 0.11);
+        --line-strong: rgba(236, 234, 227, 0.24);
+        --accent: #d4724e;
+        --glass-bg: rgba(22, 22, 20, 0.66);
+        --glass-border: rgba(255, 255, 255, 0.11);
+        --glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        --modal-backdrop: rgba(15, 15, 14, 0.82);
+        --active-pill: rgba(236, 234, 227, 0.1);
       }
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      font-family: var(--sans);
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
     }
-    .wrap {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
-    header {
+    a { color: inherit; }
+
+    /* Floating Liquid Glass Navigation */
+    .nav-shell {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 50;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    .nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 48px;
-      position: sticky;
-      top: 0;
-      background: var(--bg);
-      z-index: 10;
-      padding-top: 12px;
+      gap: 12px;
+      padding: 8px 14px 8px 18px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .nav.scrolled {
+      box-shadow: 0 12px 34px rgba(18, 17, 14, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+    @media (prefers-color-scheme: dark) {
+      .nav.scrolled {
+        box-shadow: 0 16px 42px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
     }
     .brand {
-      font-weight: 700;
-      font-size: 15.5px;
-      letter-spacing: 0.02em;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      color: var(--text);
       text-decoration: none;
+      font-family: var(--serif-zh);
+      font-size: 15.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      justify-self: start;
     }
-    .dot {
-      width: 10px;
-      height: 10px;
+    .brand.en {
+      font-family: var(--serif-en);
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .brand-mark {
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
       background: var(--accent);
       display: inline-block;
-      box-shadow: 0 0 0 4px var(--accent-soft);
     }
-    .header-right {
+    .nav-center {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 4px;
     }
-    .nav-links {
-      display: flex;
-      gap: 16px;
-      font-size: 13.5px;
-      font-weight: 500;
-    }
-    .nav-links a {
-      color: var(--muted);
+    .nav-center a {
       text-decoration: none;
-    }
-    .nav-links a:hover { color: var(--text); }
-    @media (max-width: 600px) {
-      .nav-links { display: none; }
-    }
-    .lang-toggle {
-      display: inline-flex;
-      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px 13px;
       border-radius: 999px;
-      overflow: hidden;
-      background: var(--surface);
-      padding: 2px;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
     }
-    .lang-toggle button {
+    .nav-center a:hover,
+    .nav-center a.active {
+      color: var(--text);
+      background: var(--active-pill);
+    }
+    .nav-right {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lang-btn {
       border: 0;
       background: transparent;
       color: var(--muted);
-      padding: 5px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.18s ease, color 0.18s ease;
     }
-    .lang-toggle button.active {
-      background: var(--text);
-      color: var(--surface);
-    }
-    .hero { margin-bottom: 44px; }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--green);
-      background: var(--green-soft);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--green);
-    }
-    h1 {
-      font-size: clamp(32px, 5.4vw, 48px);
-      line-height: 1.15;
-      margin: 0 0 16px;
-      letter-spacing: -0.03em;
-      font-weight: 700;
-    }
-    .subtitle {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 0 26px;
-    }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--line);
-      background: var(--surface);
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active {
       color: var(--text);
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, opacity 0.15s ease;
+      background: var(--active-pill);
     }
-    .btn:hover {
-      border-color: var(--subtle);
-      transform: translateY(-1px);
-      text-decoration: none;
+    @media (max-width: 680px) {
+      .nav {
+        grid-template-columns: 1fr auto;
+        padding: 8px 10px 8px 16px;
+      }
+      .nav-center { display: none; }
     }
-    .btn.primary {
-      background: var(--text);
-      color: var(--surface);
-      border-color: var(--text);
-    }
-    .btn.primary:hover { opacity: 0.92; }
-    .principles {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 48px;
+
+    /* Layout Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
     }
     @media (max-width: 640px) {
-      .principles { grid-template-columns: 1fr; }
+      .container { padding: 0 20px; }
     }
-    .principle {
-      background: var(--surface);
-      padding: 20px 22px;
+
+    /* Editorial Hero */
+    .hero {
+      padding: 152px 0 88px;
+      border-bottom: 1px solid var(--line);
     }
-    .principle-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 6px;
-      letter-spacing: 0.06em;
+    @media (max-width: 640px) {
+      .hero { padding: 118px 0 60px; }
     }
-    .principle h3 {
-      font-size: 15px;
-      margin: 0 0 4px;
-    }
-    .principle p {
-      font-size: 13px;
+    .hero-eyebrow {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 18px;
       color: var(--muted);
+      letter-spacing: 0.01em;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: var(--serif-zh);
+      font-weight: 500;
+      font-size: clamp(32px, 5.2vw, 56px);
+      line-height: 1.24;
+      letter-spacing: 0.03em;
+      margin: 0 0 24px;
+      max-width: 780px;
+    }
+    .hero.en h1 {
+      font-family: var(--serif-en);
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .hero-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 480px;
       margin: 0;
     }
-    .section-head {
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+    }
+    .text-link {
+      text-decoration: none;
+      color: var(--text);
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--line-strong);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .text-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .text-link.subtle {
+      color: var(--muted);
+      border-bottom-color: transparent;
+    }
+    .text-link.subtle:hover {
+      color: var(--text);
+      border-bottom-color: var(--line-strong);
+    }
+
+    /* Filter Bar */
+    .archive-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 40px 0 28px;
+    }
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--text);
+      background: var(--active-pill);
+      font-weight: 500;
+    }
+    .archive-count {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--subtle);
+    }
+
+    /* Editorial Works Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 42px 26px;
+      padding-bottom: 84px;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; gap: 38px; }
+    }
+
+    .work {
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.28s ease;
+    }
+    .work.hidden { display: none; }
+    .plate-link {
+      display: block;
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--surface);
+      margin-bottom: 14px;
+      text-decoration: none;
+    }
+    .plate-link svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work:hover .plate-link svg {
+      transform: scale(1.032);
+    }
+    .plate-index {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.04em;
+    }
+    .work-meta {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 4px;
     }
-    .section-title {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
+    .work-title {
       margin: 0;
+      font-family: var(--serif-zh);
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      line-height: 1.35;
     }
-    .section-count {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
+    .work-title.en {
+      font-family: var(--serif-en);
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+    .work-title a {
+      text-decoration: none;
+      background-image: linear-gradient(currentColor, currentColor);
+      background-size: 0% 1px;
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      transition: background-size 0.28s ease, color 0.2s ease;
+    }
+    .work-title a:hover {
+      background-size: 100% 1px;
+      color: var(--accent);
+    }
+    .work-year {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+    .work-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 12px;
+      line-height: 1.62;
+    }
+    .work-links {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
       color: var(--subtle);
     }
-    .apps {
-      display: grid;
-      gap: 14px;
-      margin-bottom: 44px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px 24px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .card:hover {
-      border-color: var(--subtle);
-      transform: translateY(-1px);
-    }
-    .card.featured {
-      border-color: rgba(255, 90, 31, 0.35);
-      background: linear-gradient(180deg, var(--surface) 0%, var(--surface) 100%);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-    .card-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .card h2 {
-      font-size: 18px;
-      margin: 0;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-    .badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface-soft);
+    .work-links a,
+    .work-links button {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-family: var(--sans);
+      font-size: 12.5px;
       color: var(--muted);
-    }
-    .badge.accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .card p {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0 0 14px;
-      max-width: 680px;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .tag {
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--surface-soft);
-      padding: 3px 10px;
-      border-radius: 8px;
-    }
-    .card-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-    .card-footer a {
-      color: var(--accent);
       text-decoration: none;
+      cursor: pointer;
+      transition: color 0.18s ease;
     }
-    .card-footer a.muted-link {
-      color: var(--muted);
+    .work-links a:hover,
+    .work-links button:hover {
+      color: var(--text);
+    }
+
+    /* Editorial Notes / Principles */
+    .notes {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 760px) {
+      .notes { grid-template-columns: 1fr; gap: 20px; padding: 52px 0; }
+    }
+    .notes-label {
+      font-family: var(--serif-zh);
+      font-size: 17px;
       font-weight: 500;
+      letter-spacing: 0.05em;
     }
-    .card-footer a:hover { text-decoration: underline; }
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 26px 24px;
+    .notes-label.en {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 21px;
+      letter-spacing: 0;
+    }
+    .note-list {
+      display: grid;
+      gap: 0;
+    }
+    .note-row {
+      display: grid;
+      grid-template-columns: 44px 180px 1fr;
+      gap: 14px;
+      align-items: baseline;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    .note-row:first-child { border-top: 0; padding-top: 0; }
+    @media (max-width: 640px) {
+      .note-row { grid-template-columns: 34px 1fr; gap: 4px 12px; }
+      .note-row p { grid-column: 2; }
+    }
+    .note-num {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    .note-row strong {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .note-row p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Contact & Footer */
+    .contact {
+      padding: 68px 0 40px;
       display: flex;
       justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .contact h2 {
+      margin: 0 0 8px;
+      font-family: var(--serif-zh);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .contact h2.en {
+      font-family: var(--serif-en);
+      font-size: 32px;
+      letter-spacing: 0;
+    }
+    .contact p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .contact-right {
+      display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 18px;
-    }
-    .contact-card h2 {
-      font-size: 18px;
-      margin: 0 0 4px;
-    }
-    .contact-card p {
       font-size: 13.5px;
-      color: var(--muted);
-      margin: 0;
     }
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-    .email-chip {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--text);
+    .email-link {
+      font-family: var(--serif-en);
+      font-size: 21px;
+      font-style: italic;
       text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 2px;
     }
-    .email-chip:hover { border-color: var(--subtle); }
-    footer {
-      margin-top: 36px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
+    .email-link:hover { color: var(--accent); border-color: var(--accent); }
+    .copy-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-family: var(--sans);
       font-size: 12.5px;
-      color: var(--subtle);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--text); }
+
+    footer {
+      padding: 22px 0 48px;
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--subtle);
     }
-    footer a { color: var(--muted); text-decoration: none; }
+    footer a {
+      text-decoration: none;
+      color: var(--muted);
+    }
     footer a:hover { color: var(--text); }
-    .hidden { display: none; }
+
+    /* Immersive Glass Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(26px) saturate(140%);
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.16);
+      transform: translateY(10px) scale(0.985);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal {
+      transform: translateY(0) scale(1);
+    }
+    .modal-plate {
+      aspect-ratio: 21 / 9;
+      background: var(--surface);
+      overflow: hidden;
+      position: relative;
+    }
+    .modal-plate svg { width: 100%; height: 100%; display: block; }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(20, 20, 18, 0.42);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .modal-body { padding: 24px 28px 28px; }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .modal-title {
+      margin: 0;
+      font-family: var(--serif-zh);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .modal-meta {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--subtle);
+    }
+    .modal-desc {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .swatch-label {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 8px;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 28px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .swatch {
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .swatch:hover { transform: scaleY(1.12); }
+    .swatch-hint {
+      font-size: 11.5px;
+      color: var(--subtle);
+      margin-bottom: 20px;
+      min-height: 18px;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="#top"><span class="dot"></span><span id="brandName">玉米先生</span></a>
-      <div class="header-right">
-        <nav class="nav-links" aria-label="Primary">
-          <a href="#apps" id="navApps">作品</a>
-          <a href="#contact" id="navContact">聯絡</a>
-        </nav>
-        <div class="lang-toggle" role="tablist" aria-label="Language">
-          <button id="btnZh" class="active" onclick="setLang('zh')">繁體中文</button>
-          <button id="btnEn" onclick="setLang('en')">English</button>
+  <div class="nav-shell">
+    <nav class="nav" id="topNav" aria-label="Primary navigation">
+      <a class="brand" id="brandLogo" href="#top"><span class="brand-mark"></span><span id="brandText">玉米先生</span></a>
+      <div class="nav-center">
+        <a href="#archive" id="navWorks" class="active">作品典藏</a>
+        <a href="#principles" id="navPrinciples">原則</a>
+        <a href="#contact" id="navContact">聯絡</a>
+      </div>
+      <div class="nav-right">
+        <button class="lang-btn active" id="btnZh" type="button" onclick="setLang('zh')">繁中</button>
+        <button class="lang-btn" id="btnEn" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="top"></div>
+
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-eyebrow" id="heroEyebrow">Personal Archive · Android Utilities</div>
+      <h1 id="heroTitle">安靜、克制，<br />把資料留給自己的日常工具。</h1>
+      <div class="hero-meta">
+        <p class="hero-desc" id="heroDesc">這裡收錄玉米先生獨立開發的 Android 應用程式。以離線本機優先為基礎，捨去廣告與冗餘裝飾，讓每一次開啟都保持清晰與效率。</p>
+        <div class="hero-actions">
+          <a class="text-link" id="heroCtaPrimary" href="#archive">瀏覽作品</a>
+          <a class="text-link subtle" id="heroCtaSecondary" href="mailto:drcorncorp@gmail.com">聯絡開發者</a>
         </div>
       </div>
-    </header>
+    </section>
 
-    <div id="top"></div>
-
-    <main id="contentZh">
-      <section class="hero">
-        <div class="status-pill"><span class="status-dot"></span>獨立開發 · Android</div>
-        <h1>極簡、俐落、<br />把資料留給自己的工具。</h1>
-        <p class="subtitle">這裡是玉米先生的開發者官方網站。專注於製作日常高頻率使用、離線本機優先且零廣告干擾的 Android 應用，並提供公開透明的隱私權政策與支援管道。</p>
-        <div class="cta-row">
-          <a class="btn primary" href="#apps">瀏覽全部作品</a>
-          <a class="btn" href="mailto:drcorncorp@gmail.com">聯絡開發者</a>
+    <!-- Archive Filter Bar -->
+    <section id="archive">
+      <div class="archive-head">
+        <div class="tabs" role="tablist" aria-label="Category filter">
+          <button class="tab-btn active" type="button" data-filter="all" onclick="filterWorks('all', this)" id="tabAll">全部</button>
+          <button class="tab-btn" type="button" data-filter="featured" onclick="filterWorks('featured', this)" id="tabFeatured">主力作品</button>
+          <button class="tab-btn" type="button" data-filter="eink" onclick="filterWorks('eink', this)" id="tabEink">電子紙工具</button>
         </div>
-      </section>
-
-      <section class="principles" aria-label="設計原則">
-        <div class="principle">
-          <div class="principle-num">01</div>
-          <h3>離線本機優先</h3>
-          <p>資料預設僅留在使用者裝置端，選用雲端備份亦採端對端加密。</p>
-        </div>
-        <div class="principle">
-          <div class="principle-num">02</div>
-          <h3>零廣告與追蹤</h3>
-          <p>不植入行為追蹤 SDK，維持純粹、安靜且可信任的操作體驗。</p>
-        </div>
-        <div class="principle">
-          <div class="principle-num">03</div>
-          <h3>極簡高效率</h3>
-          <p>去除多餘裝飾與干擾，讓每一個常用動作都能在最少點擊內完成。</p>
-        </div>
-      </section>
-
-      <div class="section-head" id="apps">
-        <h2 class="section-title">應用程式作品</h2>
-        <span class="section-count">03 APPS</span>
+        <div class="archive-count" id="archiveCount">03 Works</div>
       </div>
-      <section class="apps">
-        <article class="card featured">
-          <div class="card-top">
-            <div class="card-title-group">
-              <h2>小明記帳</h2>
-              <span class="badge accent">主力作品</span>
-              <span class="badge">Android</span>
-            </div>
+
+      <!-- Editorial Archive Grid -->
+      <div class="grid" id="worksGrid">
+        <!-- 01 Xiaoming Ledger -->
+        <article class="work" data-category="featured">
+          <a class="plate-link" href="https://corner-ming.github.io/xiaoming-ledger-releases/" aria-label="小明記帳">
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xiaoming Ledger geometric plate">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#22211e" />
+                  <stop offset="100%" stop-color="#35312c" />
+                </linearGradient>
+              </defs>
+              <rect width="640" height="400" fill="url(#g1)" />
+              <line x1="72" y1="84" x2="568" y2="84" stroke="#f6f5f0" stroke-opacity="0.14" stroke-width="1" />
+              <line x1="72" y1="316" x2="568" y2="316" stroke="#f6f5f0" stroke-opacity="0.14" stroke-width="1" />
+              <rect x="196" y="128" width="248" height="148" rx="18" fill="#181715" stroke="#f6f5f0" stroke-opacity="0.16" />
+              <rect x="220" y="102" width="166" height="58" rx="10" fill="#c2522b" opacity="0.92" />
+              <rect x="356" y="176" width="102" height="52" rx="26" fill="#2c2925" />
+              <circle cx="386" cy="202" r="10" fill="#d97b59" />
+            </svg>
+            <span class="plate-index">01</span>
+          </a>
+          <div class="work-meta">
+            <h2 class="work-title" data-zh="小明記帳" data-en="Xiaoming Ledger">
+              <a href="https://corner-ming.github.io/xiaoming-ledger-releases/">小明記帳</a>
+            </h2>
+            <span class="work-year">Android · 2026</span>
           </div>
-          <p>極簡日常記帳與資產管理應用。支援多帳本、多幣別換算、台灣電子發票 QR Code 掃描與自動對獎箱、淨資產趨勢分析（3M / 6M / 1Y / 3Y / ALL）與桌面小工具。</p>
-          <div class="tags">
-            <span class="tag">Kotlin / Compose</span>
-            <span class="tag">離線本機優先</span>
-            <span class="tag">電子發票對獎</span>
-            <span class="tag">無廣告</span>
-          </div>
-          <div class="card-footer">
-            <a href="https://corner-ming.github.io/xiaoming-ledger-releases/">產品首頁 →</a>
-            <a class="muted-link" href="https://corner-ming.github.io/xiaoming-ledger-releases/privacy.html">隱私權政策</a>
-            <a class="muted-link" href="https://corner-ming.github.io/xiaoming-ledger-releases/terms.html">服務條款</a>
-            <a class="muted-link" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/latest" target="_blank" rel="noopener">最新版本</a>
+          <p class="work-sub" data-zh="離線本機優先的極簡記帳與資產管理應用，支援多幣別、發票對獎與淨資產趨勢。" data-en="Local-first expense tracker and asset manager with multi-currency, e-invoice OCR, and net worth insights.">離線本機優先的極簡記帳與資產管理應用，支援多幣別、發票對獎與淨資產趨勢。</p>
+          <div class="work-links">
+            <a href="https://corner-ming.github.io/xiaoming-ledger-releases/" data-zh="產品頁" data-en="Page">產品頁</a>
+            <a href="https://corner-ming.github.io/xiaoming-ledger-releases/privacy.html" data-zh="隱私權" data-en="Privacy">隱私權</a>
+            <button type="button" onclick="openModal('ledger')" data-zh="詳情" data-en="Inspect">詳情</button>
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title-group">
-              <h2>EinkFloatBall</h2>
-              <span class="badge">E-Ink</span>
-              <span class="badge">Android</span>
-            </div>
+        <!-- 02 EinkFloatBall -->
+        <article class="work" data-category="eink">
+          <a class="plate-link" href="https://github.com/corner-ming/EinkFloatBall-xiaomi-6-inch-e-reader" target="_blank" rel="noopener" aria-label="EinkFloatBall">
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EinkFloatBall geometric plate">
+              <rect width="640" height="400" fill="#dad7ce" />
+              <rect x="200" y="64" width="240" height="272" rx="14" fill="#eceae2" stroke="#1c1c1b" stroke-opacity="0.16" stroke-width="1.5" />
+              <line x1="234" y1="120" x2="406" y2="120" stroke="#1c1c1b" stroke-opacity="0.22" stroke-width="2" />
+              <line x1="234" y1="146" x2="386" y2="146" stroke="#1c1c1b" stroke-opacity="0.16" stroke-width="2" />
+              <line x1="234" y1="172" x2="400" y2="172" stroke="#1c1c1b" stroke-opacity="0.16" stroke-width="2" />
+              <line x1="234" y1="198" x2="348" y2="198" stroke="#1c1c1b" stroke-opacity="0.12" stroke-width="2" />
+              <circle cx="404" cy="264" r="30" fill="#1c1c1b" fill-opacity="0.88" />
+              <circle cx="404" cy="264" r="11" fill="none" stroke="#eceae2" stroke-width="2" />
+            </svg>
+            <span class="plate-index" style="color: rgba(28,28,27,0.62);">02</span>
+          </a>
+          <div class="work-meta">
+            <h2 class="work-title" data-zh="EinkFloatBall" data-en="EinkFloatBall">
+              <a href="https://github.com/corner-ming/EinkFloatBall-xiaomi-6-inch-e-reader" target="_blank" rel="noopener">EinkFloatBall</a>
+            </h2>
+            <span class="work-year">E-Ink · Android</span>
           </div>
-          <p>專為 6 吋電子紙閱讀器設計的輕量懸浮球快捷工具，減少實體按鍵依賴並提升單手翻頁與操作流暢度。</p>
-          <div class="card-footer">
-            <a href="https://github.com/corner-ming/EinkFloatBall-xiaomi-6-inch-e-reader" target="_blank" rel="noopener">查看 GitHub 專案 →</a>
+          <p class="work-sub" data-zh="專為 6 吋電子紙閱讀器設計的極簡懸浮球，減少實體按鍵依賴並優化單手翻頁。" data-en="Lightweight floating assistive ball built for 6-inch E-Ink e-readers and one-handed reading.">專為 6 吋電子紙閱讀器設計的極簡懸浮球，減少實體按鍵依賴並優化單手翻頁。</p>
+          <div class="work-links">
+            <a href="https://github.com/corner-ming/EinkFloatBall-xiaomi-6-inch-e-reader" target="_blank" rel="noopener" data-zh="GitHub" data-en="GitHub">GitHub</a>
+            <button type="button" onclick="openModal('floatball')" data-zh="詳情" data-en="Inspect">詳情</button>
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title-group">
-              <h2>E-Ink News Reader</h2>
-              <span class="badge">E-Ink</span>
-              <span class="badge">Android 8.0+</span>
-            </div>
+        <!-- 03 E-Ink News Reader -->
+        <article class="work" data-category="eink">
+          <a class="plate-link" href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK" target="_blank" rel="noopener" aria-label="E-Ink News Reader">
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="E-Ink News Reader geometric plate">
+              <rect width="640" height="400" fill="#464540" />
+              <rect x="136" y="74" width="368" height="252" rx="8" fill="#f3f1ea" />
+              <rect x="166" y="106" width="132" height="10" fill="#1c1c1b" />
+              <line x1="166" y1="132" x2="474" y2="132" stroke="#1c1c1b" stroke-opacity="0.2" stroke-width="1" />
+              <rect x="166" y="152" width="142" height="92" fill="#c9c6bd" />
+              <line x1="330" y1="158" x2="474" y2="158" stroke="#1c1c1b" stroke-opacity="0.55" stroke-width="2" />
+              <line x1="330" y1="178" x2="460" y2="178" stroke="#1c1c1b" stroke-opacity="0.3" stroke-width="1.5" />
+              <line x1="330" y1="196" x2="470" y2="196" stroke="#1c1c1b" stroke-opacity="0.3" stroke-width="1.5" />
+              <line x1="330" y1="214" x2="432" y2="214" stroke="#1c1c1b" stroke-opacity="0.3" stroke-width="1.5" />
+              <line x1="166" y1="274" x2="474" y2="274" stroke="#1c1c1b" stroke-opacity="0.2" stroke-width="1.5" />
+              <line x1="166" y1="292" x2="396" y2="292" stroke="#1c1c1b" stroke-opacity="0.16" stroke-width="1.5" />
+            </svg>
+            <span class="plate-index">03</span>
+          </a>
+          <div class="work-meta">
+            <h2 class="work-title" data-zh="E-Ink News Reader" data-en="E-Ink News Reader">
+              <a href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK" target="_blank" rel="noopener">E-Ink News Reader</a>
+            </h2>
+            <span class="work-year">Android 8.0+</span>
           </div>
-          <p>專為電子紙螢幕對比與刷新特性調整的輕量新聞閱讀器，提供清晰易讀的排版與低閃爍瀏覽體驗。</p>
-          <div class="card-footer">
-            <a href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK" target="_blank" rel="noopener">查看 GitHub 專案 →</a>
+          <p class="work-sub" data-zh="針對電子紙高對比與低殘影特性調校的輕量新聞閱讀器，維持純粹排版閱讀體驗。" data-en="Clean, high-contrast news reader tuned for low-ghosting reading on Android 8.0+ E-Ink devices.">針對電子紙高對比與低殘影特性調校的輕量新聞閱讀器，維持純粹排版閱讀體驗。</p>
+          <div class="work-links">
+            <a href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK" target="_blank" rel="noopener" data-zh="GitHub" data-en="GitHub">GitHub</a>
+            <button type="button" onclick="openModal('newsreader')" data-zh="詳情" data-en="Inspect">詳情</button>
           </div>
         </article>
-      </section>
-
-      <section class="contact-card" id="contact">
-        <div>
-          <h2>聯絡與支援</h2>
-          <p>功能建議、錯誤回報或隱私權相關詢問，歡迎直接來信或到 GitHub 開立 Issue。</p>
-        </div>
-        <div class="contact-actions">
-          <a class="email-chip" href="mailto:drcorncorp@gmail.com">drcorncorp@gmail.com</a>
-          <button class="btn" type="button" onclick="copyEmail(this, 'zh')">複製信箱</button>
-          <a class="btn" href="https://github.com/corner-ming/xiaoming-ledger-releases/issues" target="_blank" rel="noopener">Issues</a>
-        </div>
-      </section>
-    </main>
-
-    <main id="contentEn" class="hidden">
-      <section class="hero">
-        <div class="status-pill"><span class="status-dot"></span>Independent Developer · Android</div>
-        <h1>Minimal, fast,<br />built to keep your data yours.</h1>
-        <p class="subtitle">Official developer homepage for Mr. Corn (corner-ming). Building focused, local-first, ad-free Android utilities designed for everyday speed and clarity.</p>
-        <div class="cta-row">
-          <a class="btn primary" href="#appsEn">Explore Apps</a>
-          <a class="btn" href="mailto:drcorncorp@gmail.com">Contact</a>
-        </div>
-      </section>
-
-      <section class="principles" aria-label="Principles">
-        <div class="principle">
-          <div class="principle-num">01</div>
-          <h3>Local-First Privacy</h3>
-          <p>Data stays on your device by default; optional cloud sync uses end-to-end encryption.</p>
-        </div>
-        <div class="principle">
-          <div class="principle-num">02</div>
-          <h3>Zero Ads &amp; Trackers</h3>
-          <p>No advertising SDKs or behavioral analytics—just quiet, trustworthy tools.</p>
-        </div>
-        <div class="principle">
-          <div class="principle-num">03</div>
-          <h3>Focused Utility</h3>
-          <p>Clean layouts with zero bloat so everyday actions take minimal effort.</p>
-        </div>
-      </section>
-
-      <div class="section-head" id="appsEn">
-        <h2 class="section-title">Applications</h2>
-        <span class="section-count">03 APPS</span>
       </div>
-      <section class="apps">
-        <article class="card featured">
-          <div class="card-top">
-            <div class="card-title-group">
-              <h2>Xiaoming Ledger</h2>
-              <span class="badge accent">Featured</span>
-              <span class="badge">Android</span>
-            </div>
-          </div>
-          <p>Minimal everyday expense tracker and asset manager featuring multi-book &amp; multi-currency accounts, on-device e-invoice QR scanning, net worth insights (3M / 6M / 1Y / 3Y / ALL), and home widgets.</p>
-          <div class="tags">
-            <span class="tag">Kotlin / Compose</span>
-            <span class="tag">Local-First</span>
-            <span class="tag">E-Invoice OCR</span>
-            <span class="tag">Ad-Free</span>
-          </div>
-          <div class="card-footer">
-            <a href="https://corner-ming.github.io/xiaoming-ledger-releases/">App Page →</a>
-            <a class="muted-link" href="https://corner-ming.github.io/xiaoming-ledger-releases/privacy.html">Privacy Policy</a>
-            <a class="muted-link" href="https://corner-ming.github.io/xiaoming-ledger-releases/terms.html">Terms</a>
-            <a class="muted-link" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/latest" target="_blank" rel="noopener">Latest Release</a>
-          </div>
-        </article>
+    </section>
 
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title-group">
-              <h2>EinkFloatBall</h2>
-              <span class="badge">E-Ink</span>
-              <span class="badge">Android</span>
-            </div>
-          </div>
-          <p>Lightweight floating assistive ball built for 6-inch E-Ink e-readers, reducing physical button wear and improving one-handed navigation.</p>
-          <div class="card-footer">
-            <a href="https://github.com/corner-ming/EinkFloatBall-xiaomi-6-inch-e-reader" target="_blank" rel="noopener">View on GitHub →</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <div class="card-title-group">
-              <h2>E-Ink News Reader</h2>
-              <span class="badge">E-Ink</span>
-              <span class="badge">Android 8.0+</span>
-            </div>
-          </div>
-          <p>Clean, lightweight news reader tuned for E-Ink contrast and low-ghosting reading on Android 8.0+ devices.</p>
-          <div class="card-footer">
-            <a href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK" target="_blank" rel="noopener">View on GitHub →</a>
-          </div>
-        </article>
-      </section>
-
-      <section class="contact-card" id="contactEn">
-        <div>
-          <h2>Contact &amp; Support</h2>
-          <p>Questions, feedback, or bug reports? Send an email or open a GitHub Issue.</p>
+    <!-- Principles -->
+    <section class="notes" id="principles">
+      <div class="notes-label" id="principlesLabel">設計原則</div>
+      <div class="note-list">
+        <div class="note-row">
+          <span class="note-num">01</span>
+          <strong data-zh="離線本機優先" data-en="Local-First">離線本機優先</strong>
+          <p data-zh="所有資料預設留在使用者裝置端；選用雲端備份亦採端對端加密。" data-en="Data stays on your device by default; optional cloud backup uses end-to-end encryption.">所有資料預設留在使用者裝置端；選用雲端備份亦採端對端加密。</p>
         </div>
-        <div class="contact-actions">
-          <a class="email-chip" href="mailto:drcorncorp@gmail.com">drcorncorp@gmail.com</a>
-          <button class="btn" type="button" onclick="copyEmail(this, 'en')">Copy Email</button>
-          <a class="btn" href="https://github.com/corner-ming/xiaoming-ledger-releases/issues" target="_blank" rel="noopener">Issues</a>
+        <div class="note-row">
+          <span class="note-num">02</span>
+          <strong data-zh="零廣告與追蹤" data-en="Zero Ads & Trackers">零廣告與追蹤</strong>
+          <p data-zh="不植入廣告 SDK 或行為分析追蹤，讓日常工具維持安靜且值得信任。" data-en="No ad SDKs or behavioral analytics—just quiet, trustworthy everyday software.">不植入廣告 SDK 或行為分析追蹤，讓日常工具維持安靜且值得信任。</p>
         </div>
-      </section>
-    </main>
+        <div class="note-row">
+          <span class="note-num">03</span>
+          <strong data-zh="克制的排版美學" data-en="Editorial Restraint">克制的排版美學</strong>
+          <p data-zh="減少多餘裝飾與干擾，保留呼吸感，讓資訊本身說話。" data-en="Generous whitespace and quiet typography so the content stays in focus.">減少多餘裝飾與干擾，保留呼吸感，讓資訊本身說話。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <div>
+        <h2 id="contactTitle">聯絡與支援</h2>
+        <p id="contactDesc">功能建議、錯誤回報或隱私權相關詢問，歡迎來信。</p>
+      </div>
+      <div class="contact-right">
+        <a class="email-link" href="mailto:drcorncorp@gmail.com">drcorncorp@gmail.com</a>
+        <button class="copy-btn" type="button" id="copyBtn" onclick="copyEmail()">複製信箱</button>
+      </div>
+    </section>
 
     <footer>
       <span id="footerCopy">© 2026 玉米先生</span>
-      <a href="https://github.com/corner-ming" target="_blank" rel="noopener">GitHub</a>
+      <div style="display:flex; gap:18px;">
+        <a href="https://corner-ming.github.io/xiaoming-ledger-releases/privacy.html" id="footerPrivacy">隱私權政策</a>
+        <a href="https://github.com/corner-ming" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </footer>
   </div>
 
+  <!-- Minimal Glass Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="event.stopPropagation()">
+      <div class="modal-plate" id="modalPlate">
+        <button class="modal-close" type="button" onclick="closeModal()" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-top">
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <span class="modal-meta" id="modalMeta"></span>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="swatch-label" id="swatchLabel">代表色票 · 點擊複製 HEX</div>
+        <div class="swatches" id="modalSwatches"></div>
+        <div class="swatch-hint" id="swatchHint"></div>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
+    let currentLang = 'zh';
+    let currentWorkKey = null;
+
+    const WORKS = {
+      ledger: {
+        zhTitle: '小明記帳',
+        enTitle: 'Xiaoming Ledger',
+        meta: 'Android · Kotlin / Jetpack Compose · 2026',
+        zhDesc: '採取嚴格的離線本機優先架構，支援多帳本、多幣別帳戶換算、台灣電子發票 QR Code 掃描與依期數自動整理的發票對獎箱、淨資產趨勢圖（3M / 6M / 1Y / 3Y / ALL）與桌面小工具。',
+        enDesc: 'A strict local-first expense tracker built with Kotlin and Jetpack Compose, offering multi-book & multi-currency support, on-device e-invoice QR scanning, a draw-period Prize Box, and net worth insights across 3M–ALL.',
+        colors: ['#181715', '#35312C', '#C2522B', '#D97B59', '#F6F5F0'],
+        plateBg: 'linear-gradient(135deg, #22211e 0%, #35312c 100%)',
+        links: [
+          { zh: '前往產品頁 →', en: 'Visit App Page →', href: 'https://corner-ming.github.io/xiaoming-ledger-releases/' },
+          { zh: '隱私權政策', en: 'Privacy Policy', href: 'https://corner-ming.github.io/xiaoming-ledger-releases/privacy.html' },
+          { zh: '服務條款', en: 'Terms', href: 'https://corner-ming.github.io/xiaoming-ledger-releases/terms.html' }
+        ]
+      },
+      floatball: {
+        zhTitle: 'EinkFloatBall',
+        enTitle: 'EinkFloatBall',
+        meta: 'Android · E-Ink Utility',
+        zhDesc: '專為 6 吋電子紙閱讀器打造的極簡懸浮球快捷工具，提供單手翻頁與常用操作捷徑，有效降低實體按鍵磨耗。',
+        enDesc: 'A lightweight floating assistive ball built specifically for 6-inch E-Ink e-readers to streamline one-handed page turning and reduce physical button wear.',
+        colors: ['#1C1C1B', '#5F5D57', '#A9A69E', '#DAD7CE', '#ECEAE2'],
+        plateBg: 'linear-gradient(135deg, #dad7ce 0%, #eceae2 100%)',
+        links: [
+          { zh: '查看 GitHub 專案 →', en: 'View on GitHub →', href: 'https://github.com/corner-ming/EinkFloatBall-xiaomi-6-inch-e-reader', ext: true }
+        ]
+      },
+      newsreader: {
+        zhTitle: 'E-Ink News Reader',
+        enTitle: 'E-Ink News Reader',
+        meta: 'Android 8.0+ · E-Ink Reader',
+        zhDesc: '專為電子紙高對比、低刷新率螢幕特性設計的輕量新聞閱讀器，去除多餘視覺雜訊，還原紙本閱讀節奏。',
+        enDesc: 'A minimal news reader tailored for Android 8.0+ E-Ink screens, emphasizing crisp contrast, low ghosting, and calm print-like typography.',
+        colors: ['#1C1C1B', '#464540', '#8B8880', '#C9C6BD', '#F3F1EA'],
+        plateBg: 'linear-gradient(135deg, #3c3b37 0%, #56544e 100%)',
+        links: [
+          { zh: '查看 GitHub 專案 →', en: 'View on GitHub →', href: 'https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK', ext: true }
+        ]
+      }
+    };
+
     function setLang(lang) {
+      currentLang = lang;
       const zh = lang === 'zh';
-      document.getElementById('contentZh').classList.toggle('hidden', !zh);
-      document.getElementById('contentEn').classList.toggle('hidden', zh);
+      document.documentElement.lang = zh ? 'zh-Hant' : 'en';
+      document.title = zh ? '玉米先生 — 獨立 Android 開發者' : 'Mr.corn — Independent Android Developer';
       document.getElementById('btnZh').classList.toggle('active', zh);
       document.getElementById('btnEn').classList.toggle('active', !zh);
-      document.documentElement.lang = zh ? 'zh-Hant' : 'en';
-      document.title = zh ? '玉米先生 — Android 開發者' : 'Mr. Corn (corner-ming) — Android Developer';
-      document.getElementById('brandName').textContent = zh ? '玉米先生' : 'Mr. Corn · corner-ming';
-      document.getElementById('footerCopy').textContent = zh ? '© 2026 玉米先生' : '© 2026 Mr. Corn · corner-ming';
-      document.getElementById('navApps').textContent = zh ? '作品' : 'Apps';
-      document.getElementById('navApps').setAttribute('href', zh ? '#apps' : '#appsEn');
+
+      const brandLogo = document.getElementById('brandLogo');
+      brandLogo.classList.toggle('en', !zh);
+      document.getElementById('brandText').textContent = zh ? '玉米先生' : 'Mr.corn';
+
+      document.getElementById('navWorks').textContent = zh ? '作品典藏' : 'Archive';
+      document.getElementById('navPrinciples').textContent = zh ? '原則' : 'Notes';
       document.getElementById('navContact').textContent = zh ? '聯絡' : 'Contact';
-      document.getElementById('navContact').setAttribute('href', zh ? '#contact' : '#contactEn');
+
+      const hero = document.getElementById('hero');
+      hero.classList.toggle('en', !zh);
+      document.getElementById('heroTitle').innerHTML = zh
+        ? '安靜、克制，<br />把資料留給自己的日常工具。'
+        : 'Quiet, local-first tools<br />built to keep your data yours.';
+      document.getElementById('heroDesc').textContent = zh
+        ? '這裡收錄玉米先生獨立開發的 Android 應用程式。以離線本機優先為基礎，捨去廣告與冗餘裝飾，讓每一次開啟都保持清晰與效率。'
+        : 'Personal archive of Android applications independently crafted by Mr.corn—offline by default, free of ads, and refined for everyday clarity.';
+      document.getElementById('heroCtaPrimary').textContent = zh ? '瀏覽作品' : 'View Archive';
+      document.getElementById('heroCtaSecondary').textContent = zh ? '聯絡開發者' : 'Get in Touch';
+
+      document.getElementById('tabAll').textContent = zh ? '全部' : 'All';
+      document.getElementById('tabFeatured').textContent = zh ? '主力作品' : 'Featured';
+      document.getElementById('tabEink').textContent = zh ? '電子紙工具' : 'E-Ink';
+
+      const pl = document.getElementById('principlesLabel');
+      pl.classList.toggle('en', !zh);
+      pl.textContent = zh ? '設計原則' : 'Design Notes';
+
+      const ct = document.getElementById('contactTitle');
+      ct.classList.toggle('en', !zh);
+      ct.textContent = zh ? '聯絡與支援' : 'Contact & Support';
+      document.getElementById('contactDesc').textContent = zh
+        ? '功能建議、錯誤回報或隱私權相關詢問，歡迎來信。'
+        : 'For feedback, bug reports, or privacy inquiries, feel free to reach out.';
+      document.getElementById('copyBtn').textContent = zh ? '複製信箱' : 'Copy';
+      document.getElementById('footerCopy').textContent = zh ? '© 2026 玉米先生' : '© 2026 Mr.corn';
+      document.getElementById('footerPrivacy').textContent = zh ? '隱私權政策' : 'Privacy Policy';
+
+      document.querySelectorAll('.work-title').forEach(h => {
+        h.classList.toggle('en', !zh);
+        const a = h.querySelector('a');
+        if (a) a.textContent = zh ? h.dataset.zh : h.dataset.en;
+      });
+      document.querySelectorAll('[data-zh]').forEach(el => {
+        if (el.classList.contains('work-title')) return;
+        el.textContent = zh ? el.dataset.zh : el.dataset.en;
+      });
+
+      if (currentWorkKey) renderModal(currentWorkKey);
     }
 
-    function copyEmail(btn, lang) {
-      const email = 'drcorncorp@gmail.com';
+    function filterWorks(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      let shown = 0;
+      document.querySelectorAll('.work').forEach(card => {
+        const match = cat === 'all' || card.dataset.category === cat;
+        card.classList.toggle('hidden', !match);
+        if (match) shown++;
+      });
+      document.getElementById('archiveCount').textContent = String(shown).padStart(2, '0') + (shown === 1 ? ' Work' : ' Works');
+    }
+
+    function renderModal(key) {
+      const w = WORKS[key];
+      const zh = currentLang === 'zh';
+      document.getElementById('modalPlate').style.background = w.plateBg;
+      document.getElementById('modalTitle').textContent = zh ? w.zhTitle : w.enTitle;
+      document.getElementById('modalMeta').textContent = w.meta;
+      document.getElementById('modalDesc').textContent = zh ? w.zhDesc : w.enDesc;
+      document.getElementById('swatchLabel').textContent = zh ? '代表色票 · 點擊色塊複製 HEX' : 'Color Palette · Tap to copy HEX';
+      document.getElementById('swatchHint').textContent = '';
+
+      const swWrap = document.getElementById('modalSwatches');
+      swWrap.innerHTML = '';
+      w.colors.forEach(hex => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'swatch';
+        b.style.background = hex;
+        b.title = hex;
+        b.onclick = () => {
+          navigator.clipboard && navigator.clipboard.writeText(hex);
+          document.getElementById('swatchHint').textContent = (zh ? '已複製色碼 ' : 'Copied ') + hex;
+        };
+        swWrap.appendChild(b);
+      });
+
+      const actWrap = document.getElementById('modalActions');
+      actWrap.innerHTML = '';
+      w.links.forEach(lk => {
+        const a = document.createElement('a');
+        a.href = lk.href;
+        a.className = 'text-link';
+        if (lk.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+        a.textContent = zh ? lk.zh : lk.en;
+        actWrap.appendChild(a);
+      });
+    }
+
+    function openModal(key) {
+      currentWorkKey = key;
+      renderModal(key);
+      document.getElementById('modalBackdrop').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      currentWorkKey = null;
+      document.getElementById('modalBackdrop').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function copyEmail() {
+      const btn = document.getElementById('copyBtn');
+      const zh = currentLang === 'zh';
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(() => {
-          const orig = lang === 'zh' ? '複製信箱' : 'Copy Email';
-          btn.textContent = lang === 'zh' ? '已複製' : 'Copied';
-          setTimeout(() => { btn.textContent = orig; }, 1600);
+        navigator.clipboard.writeText('drcorncorp@gmail.com').then(() => {
+          btn.textContent = zh ? '已複製' : 'Copied';
+          setTimeout(() => { btn.textContent = zh ? '複製信箱' : 'Copy'; }, 1600);
         });
       }
     }
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('topNav').classList.toggle('scrolled', window.scrollY > 18);
+    }, { passive: true });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && currentWorkKey) closeModal();
+    });
   </script>
 </body>
 </html>
