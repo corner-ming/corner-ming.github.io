@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Ch2cqm7nacjrvA67-oLEMy_ZHy-iGkSYEBMf6f2EGeg" />
   <title>玉米先生 — 獨立 Android 開發者</title>
-  <meta name="description" content="玉米先生 — 獨立 Android 開發者。打造安靜、離線本機優先、無廣告的日常工具與個人作品典藏，包含小明記帳與電子紙閱讀器輔助應用。" />
+  <meta name="description" content="玉米先生 — 獨立 Android 開發者。打造安靜、離線本機優先、無廣告的日常工具與個人作品典藏，包含小明記帳、餓了與電子紙閱讀器輔助應用。" />
   <link rel="canonical" href="https://corner-ming.github.io/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231C1C1B'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23C2522B'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -355,7 +355,7 @@
     /* Editorial Works Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 42px 26px;
       padding-bottom: 84px;
       border-bottom: 1px solid var(--line);
@@ -498,7 +498,7 @@
     }
     .note-list {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0 36px;
     }
     @media (max-width: 900px) {
@@ -923,16 +923,19 @@
       <aside class="hero-index" aria-label="Studio Index">
         <div class="hero-index-title" id="heroIndexTitle">Archive Index · 2026</div>
         <a class="hero-index-row" href="https://corner-ming.github.io/xiaoming-ledger-releases/">
-          <span data-zh="01 · 小明記帳" data-en="01 · Xiaoming Ledger">01 · 小明記帳</span><span>v7.6.3</span>
+          <span data-zh="01 · 小明記帳" data-en="01 · Xiaoming Ledger">01 · 小明記帳</span><span>v7.8.0</span>
+        </a>
+        <a class="hero-index-row" href="https://corner-ming.github.io/ele-releases/">
+          <span data-zh="02 · 餓了" data-en="02 · Ele">02 · 餓了</span><span>v1.3.4</span>
         </a>
         <a class="hero-index-row" href="eink-float-ball.html">
-          <span data-zh="02 · 墨水屏懸浮球" data-en="02 · EinkFloatBall">02 · 墨水屏懸浮球</span><span>v1.0</span>
+          <span data-zh="03 · 墨水屏懸浮球" data-en="03 · EinkFloatBall">03 · 墨水屏懸浮球</span><span>v1.0</span>
         </a>
         <a class="hero-index-row" href="eink-news-reader.html">
-          <span data-zh="03 · 墨水新聞" data-en="03 · EinkNews">03 · 墨水新聞</span><span>v1.1</span>
+          <span data-zh="04 · 墨水新聞" data-en="04 · EinkNews">04 · 墨水新聞</span><span>v1.1</span>
         </a>
         <a class="hero-index-row" href="#arcade">
-          <span data-zh="04 · 紙墨互動實驗室" data-en="04 · Studio Arcade">04 · 紙墨互動實驗室</span><span>2048 &amp; E-Ink</span>
+          <span data-zh="05 · 紙墨互動實驗室" data-en="05 · Studio Arcade">05 · 紙墨互動實驗室</span><span>2048 &amp; E-Ink</span>
         </a>
       </aside>
     </section>
@@ -945,7 +948,7 @@
           <button class="tab-btn" type="button" data-filter="featured" onclick="filterWorks('featured', this)" id="tabFeatured">主力作品</button>
           <button class="tab-btn" type="button" data-filter="eink" onclick="filterWorks('eink', this)" id="tabEink">電子紙工具</button>
         </div>
-        <div class="archive-count" id="archiveCount">03 Works</div>
+        <div class="archive-count" id="archiveCount">04 Works</div>
       </div>
 
       <!-- Editorial Archive Grid -->
@@ -985,7 +988,36 @@
           </div>
         </article>
 
-        <!-- 02 EinkFloatBall -->
+        <!-- 02 Ele -->
+        <article class="work" data-category="featured">
+          <a class="plate-link" href="https://corner-ming.github.io/ele-releases/" aria-label="餓了">
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ele pure-flat seal plate">
+              <rect width="640" height="400" fill="#f7f3ea" />
+              <line x1="64" y1="68" x2="576" y2="68" stroke="#1c1c1b" stroke-opacity="0.10" stroke-width="1" />
+              <line x1="64" y1="332" x2="576" y2="332" stroke="#1c1c1b" stroke-opacity="0.10" stroke-width="1" />
+              <svg x="220" y="100" width="200" height="200" viewBox="16 16 76 76">
+                <path fill="#E0532C" d="M37,28 L71,28 C75.97,28 80,32.03 80,37 L80,71 C80,75.97 75.97,80 71,80 L37,80 C32.03,80 28,75.97 28,71 L28,37 C28,32.03 32.03,28 37,28 Z" />
+                <path fill="#FFFDF8" fill-rule="nonzero" d="M49.81,57.56L49.81,58.93L49.69,59.11L49.31,59.32L48.13,59.75L46.86,59.94L46.26,59.94L46.26,58.82L42.38,58.82L42.38,65.49L44.1,64.93L46.6,64.06L46.19,62.89L45.67,61.73L45.14,60.69L45.55,60.5L46.56,60.98L47.46,61.48L48.23,62L48.9,62.54L49.93,63.64L50.58,64.72L50.9,65.76L50.92,66.69L50.83,66.87L51.01,66.89L51.89,66.97L52.86,67.02L53.28,67.04L53.59,67.04L53.93,66.99L54.13,66.85L54.26,66.37L54.26,59.42L52.62,60.46L52.26,61.13L51.72,61.47L49.81,57.56ZM42.38,54.37L42.38,57.77L46.26,57.77L46.26,54.37L42.38,54.37ZM42.38,50L42.38,50.49L42.38,53.29L46.26,53.29L46.26,50L42.38,50ZM50.94,49.96L50.58,50.21L49.81,50.49L49.81,56.98L52.36,56.52L54.26,56.11L54.26,49.96L50.94,49.96ZM59.38,41.07L58,41.47L58,48.88L60.89,48.88L60.82,47.83L60.76,41.28L60.7,41.3L60.09,41.26L59.38,41.07ZM44.94,39.83L43.28,42.86L41.25,45.52L43.65,45.52L45.26,43.46L45.38,43.56L45.74,43.87L46.28,44.32L46.94,44.84L48.21,45.97L47.89,46.41L47.24,46.56L40.92,46.56L40.79,46.12L40.23,46.86L39.29,47.74L42.49,49.03L45.97,49.03L47.61,47.27L50.45,49.44L50.3,48.88L54.26,48.88L54.26,42.36L53.46,42.53L50.94,42.92L51.25,44.4L50.99,45.1L50.52,45.65L49.92,45.99L49.22,46.08L48.49,45.89L47.8,45.41L47.35,44L46.62,42.34L44.94,39.83ZM65.29,39.31L66.28,39.59L67.16,39.89L67.93,40.23L68.59,40.58L69.62,41.36L70.27,42.17L70.61,42.99L70.67,43.76L70.49,44.44L70.11,44.98L69.56,45.33L68.91,45.46L68.17,45.33L67.38,44.88L67.17,43.97L66.84,43.01L65.94,41.15L64.91,39.54L65.29,39.31ZM41.18,36.51L46.9,38.04L46.76,38.35L46.49,38.6L46.06,38.79L45.44,38.9L45.34,39.09L47.17,39.79L48.11,40.24L48.9,40.72L50.48,42.26L52.69,41.03L55.36,39.22L56.5,38.36L57.4,37.6L60.75,40.29L60.73,37.18L65.92,37.74L65.82,38.1L65.6,38.42L65.21,38.67L64.58,38.83L64.49,43.46L64.46,47.85L64.5,48.88L65.62,48.88L67.68,46.19L67.84,46.32L68.31,46.71L69,47.29L69.81,47.96L71.34,49.37L71.01,49.81L70.33,49.96L64.54,49.96L64.76,55.68L65.16,57.97L65.42,57.4L66.33,54.25L66.93,51.23L71.75,52.65L71.36,53.14L70.96,53.28L70.33,53.33L69.32,56.14L67.99,59.06L65.96,62.17L66.8,64.27L67.4,65.25L68.09,66.11L68.35,66.38L68.55,66.44L68.74,66.29L68.95,65.92L69.34,65.05L69.79,63.92L70.59,61.51L71,61.59L70.44,67.49L71.02,68.66L71.32,69.56L71.36,70.24L71.15,70.74L70.82,71.08L70.45,71.32L70.05,71.46L69.62,71.49L68.72,71.33L67.83,70.95L66.99,70.42L66.26,69.84L65.25,68.73L64.38,67.46L63.44,65.44L58.9,69.28L58.52,68.87L60.79,66.42L62.67,63.6L62.77,63.39L61.4,57.05L60.95,49.96L58,49.96L58,55.27L60.69,54.64L60.8,55.08L58,57.03L58,66.48L57.93,67.72L57.72,68.84L57.26,69.78L56.45,70.54L55.89,70.83L55.21,71.07L54.41,71.25L53.48,71.38L53.35,69.77L53.21,69.14L52.99,68.69L52.64,68.24L52.17,67.88L51.52,67.6L50.64,67.38L50.64,67.31L50.28,68.11L49.72,68.51L49.03,68.63L48.27,68.44L47.5,67.9L47.38,66.68L47.09,65.42L46.96,65.06L46.23,65.66L44.8,66.8L43.2,68.05L40.8,69.81L40.79,69.92L40.16,70.79L39.5,71.3L37.41,67L38.08,66.58L38.45,66.22L38.62,65.81L38.68,65.25L38.68,50.49L38.68,49.4L38.68,49.03L38.68,48.31L36.62,50.23L36.25,49.96L37.09,48.52L37.89,46.88L39.33,43.28L40.45,39.67L40.87,38.01L41.18,36.51Z" />
+              </svg>
+            </svg>
+            <span class="plate-index" style="color: rgba(28,28,27,0.58);">02</span>
+          </a>
+          <div class="work-meta">
+            <h2 class="work-title" data-zh="餓了" data-en="Ele">
+              <a href="https://corner-ming.github.io/ele-releases/">餓了</a>
+            </h2>
+            <span class="work-year">Android · 2026</span>
+          </div>
+          <p class="work-sub" data-zh="三步決定今天吃什麼的極簡餐廳探索與抽籤應用，內建 28 萬筆離線台灣圖資、五維度貝氏評分與 417 家連鎖品牌 Logo。" data-en="Minimal restaurant discovery &amp; randomizer with 280k+ offline Taiwan places, 5-factor Bayesian scoring, and 417 chain logos.">三步決定今天吃什麼的極簡餐廳探索與抽籤應用，內建 28 萬筆離線台灣圖資、五維度貝氏評分與 417 家連鎖品牌 Logo。</p>
+          <div class="work-links">
+            <a href="https://corner-ming.github.io/ele-releases/" data-zh="產品頁" data-en="Page">產品頁</a>
+            <a href="https://github.com/corner-ming/ele-releases/releases/latest" target="_blank" rel="noopener" data-zh="下載 APK" data-en="Download APK">下載 APK</a>
+            <a href="https://corner-ming.github.io/ele-releases/privacy.html" data-zh="隱私權" data-en="Privacy">隱私權</a>
+            <button type="button" onclick="openModal('ele')" data-zh="詳情" data-en="Inspect">詳情</button>
+          </div>
+        </article>
+
+        <!-- 03 EinkFloatBall -->
         <article class="work" data-category="eink">
           <a class="plate-link" href="eink-float-ball.html" aria-label="EinkFloatBall">
             <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EinkFloatBall geometric plate">
@@ -998,7 +1030,7 @@
               <circle cx="404" cy="264" r="30" fill="#1c1c1b" fill-opacity="0.88" />
               <circle cx="404" cy="264" r="11" fill="none" stroke="#eceae2" stroke-width="2" />
             </svg>
-            <span class="plate-index" style="color: rgba(28,28,27,0.62);">02</span>
+            <span class="plate-index" style="color: rgba(28,28,27,0.62);">03</span>
           </a>
           <div class="work-meta">
             <h2 class="work-title" data-zh="EinkFloatBall" data-en="EinkFloatBall">
@@ -1014,7 +1046,7 @@
           </div>
         </article>
 
-        <!-- 03 E-Ink News Reader -->
+        <!-- 04 E-Ink News Reader -->
         <article class="work" data-category="eink">
           <a class="plate-link" href="eink-news-reader.html" aria-label="E-Ink News Reader">
             <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="E-Ink News Reader geometric plate">
@@ -1030,7 +1062,7 @@
               <line x1="166" y1="274" x2="474" y2="274" stroke="#1c1c1b" stroke-opacity="0.2" stroke-width="1.5" />
               <line x1="166" y1="292" x2="396" y2="292" stroke="#1c1c1b" stroke-opacity="0.16" stroke-width="1.5" />
             </svg>
-            <span class="plate-index">03</span>
+            <span class="plate-index">04</span>
           </a>
           <div class="work-meta">
             <h2 class="work-title" data-zh="E-Ink News Reader" data-en="E-Ink News Reader">
@@ -1157,6 +1189,21 @@
     let currentWorkKey = null;
 
     const WORKS = {
+      ele: {
+        zhTitle: '餓了',
+        enTitle: 'Ele',
+        meta: 'Android · Kotlin / Jetpack Compose · v1.3.4',
+        zhDesc: '三步無壓決定今天吃什麼：背景自動同步 28 萬筆 Overture Maps 台灣離線餐飲圖資，結合免費 OSM 與分頁 Google Places 雙引擎搜尋、五維度貝氏評分、OSRM 真實路網耗時、417 家連鎖品牌清晰 Logo 與純色動態六色印章圖示。',
+        enDesc: 'Decide what to eat in 3 calm steps: daily-synced 280k+ offline Taiwan Overture Maps places, free OSM + paginated Google Places, 5-factor Bayesian scoring, OSRM travel times, 417 chain brand logos, and 6 pure-flat adaptive serif seal icons.',
+        colors: ['#F7F3EA', '#151518', '#E0532C', '#D17812', '#1F7A4D'],
+        plateBg: '#F7F3EA',
+        links: [
+          { zh: '前往產品頁 →', en: 'Visit App Page →', href: 'https://corner-ming.github.io/ele-releases/' },
+          { zh: '下載最新 APK', en: 'Download APK', href: 'https://github.com/corner-ming/ele-releases/releases/latest', ext: true },
+          { zh: '隱私權政策', en: 'Privacy Policy', href: 'https://corner-ming.github.io/ele-releases/privacy.html' },
+          { zh: '服務條款', en: 'Terms', href: 'https://corner-ming.github.io/ele-releases/terms.html' }
+        ]
+      },
       ledger: {
         zhTitle: '小明記帳',
         enTitle: 'Xiaoming Ledger',
@@ -1288,7 +1335,17 @@
     function renderModal(key) {
       const w = WORKS[key];
       const zh = currentLang === 'zh';
-      document.getElementById('modalPlate').style.background = w.plateBg;
+      const mp = document.getElementById('modalPlate');
+      mp.style.background = w.plateBg;
+      const oldArt = document.getElementById('modalPlateArt');
+      if (oldArt) oldArt.remove();
+      if (key === 'ele') {
+        const art = document.createElement('div');
+        art.id = 'modalPlateArt';
+        art.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;';
+        art.innerHTML = '<svg viewBox="16 16 76 76" style="width:128px;height:128px;"><path fill="#E0532C" d="M37,28 L71,28 C75.97,28 80,32.03 80,37 L80,71 C80,75.97 75.97,80 71,80 L37,80 C32.03,80 28,75.97 28,71 L28,37 C28,32.03 32.03,28 37,28 Z"/><path fill="#FFFDF8" fill-rule="nonzero" d="M49.81,57.56L49.81,58.93L49.69,59.11L49.31,59.32L48.13,59.75L46.86,59.94L46.26,59.94L46.26,58.82L42.38,58.82L42.38,65.49L44.1,64.93L46.6,64.06L46.19,62.89L45.67,61.73L45.14,60.69L45.55,60.5L46.56,60.98L47.46,61.48L48.23,62L48.9,62.54L49.93,63.64L50.58,64.72L50.9,65.76L50.92,66.69L50.83,66.87L51.01,66.89L51.89,66.97L52.86,67.02L53.28,67.04L53.59,67.04L53.93,66.99L54.13,66.85L54.26,66.37L54.26,59.42L52.62,60.46L52.26,61.13L51.72,61.47L49.81,57.56ZM42.38,54.37L42.38,57.77L46.26,57.77L46.26,54.37L42.38,54.37ZM42.38,50L42.38,50.49L42.38,53.29L46.26,53.29L46.26,50L42.38,50ZM50.94,49.96L50.58,50.21L49.81,50.49L49.81,56.98L52.36,56.52L54.26,56.11L54.26,49.96L50.94,49.96ZM59.38,41.07L58,41.47L58,48.88L60.89,48.88L60.82,47.83L60.76,41.28L60.7,41.3L60.09,41.26L59.38,41.07ZM44.94,39.83L43.28,42.86L41.25,45.52L43.65,45.52L45.26,43.46L45.38,43.56L45.74,43.87L46.28,44.32L46.94,44.84L48.21,45.97L47.89,46.41L47.24,46.56L40.92,46.56L40.79,46.12L40.23,46.86L39.29,47.74L42.49,49.03L45.97,49.03L47.61,47.27L50.45,49.44L50.3,48.88L54.26,48.88L54.26,42.36L53.46,42.53L50.94,42.92L51.25,44.4L50.99,45.1L50.52,45.65L49.92,45.99L49.22,46.08L48.49,45.89L47.8,45.41L47.35,44L46.62,42.34L44.94,39.83ZM65.29,39.31L66.28,39.59L67.16,39.89L67.93,40.23L68.59,40.58L69.62,41.36L70.27,42.17L70.61,42.99L70.67,43.76L70.49,44.44L70.11,44.98L69.56,45.33L68.91,45.46L68.17,45.33L67.38,44.88L67.17,43.97L66.84,43.01L65.94,41.15L64.91,39.54L65.29,39.31ZM41.18,36.51L46.9,38.04L46.76,38.35L46.49,38.6L46.06,38.79L45.44,38.9L45.34,39.09L47.17,39.79L48.11,40.24L48.9,40.72L50.48,42.26L52.69,41.03L55.36,39.22L56.5,38.36L57.4,37.6L60.75,40.29L60.73,37.18L65.92,37.74L65.82,38.1L65.6,38.42L65.21,38.67L64.58,38.83L64.49,43.46L64.46,47.85L64.5,48.88L65.62,48.88L67.68,46.19L67.84,46.32L68.31,46.71L69,47.29L69.81,47.96L71.34,49.37L71.01,49.81L70.33,49.96L64.54,49.96L64.76,55.68L65.16,57.97L65.42,57.4L66.33,54.25L66.93,51.23L71.75,52.65L71.36,53.14L70.96,53.28L70.33,53.33L69.32,56.14L67.99,59.06L65.96,62.17L66.8,64.27L67.4,65.25L68.09,66.11L68.35,66.38L68.55,66.44L68.74,66.29L68.95,65.92L69.34,65.05L69.79,63.92L70.59,61.51L71,61.59L70.44,67.49L71.02,68.66L71.32,69.56L71.36,70.24L71.15,70.74L70.82,71.08L70.45,71.32L70.05,71.46L69.62,71.49L68.72,71.33L67.83,70.95L66.99,70.42L66.26,69.84L65.25,68.73L64.38,67.46L63.44,65.44L58.9,69.28L58.52,68.87L60.79,66.42L62.67,63.6L62.77,63.39L61.4,57.05L60.95,49.96L58,49.96L58,55.27L60.69,54.64L60.8,55.08L58,57.03L58,66.48L57.93,67.72L57.72,68.84L57.26,69.78L56.45,70.54L55.89,70.83L55.21,71.07L54.41,71.25L53.48,71.38L53.35,69.77L53.21,69.14L52.99,68.69L52.64,68.24L52.17,67.88L51.52,67.6L50.64,67.38L50.64,67.31L50.28,68.11L49.72,68.51L49.03,68.63L48.27,68.44L47.5,67.9L47.38,66.68L47.09,65.42L46.96,65.06L46.23,65.66L44.8,66.8L43.2,68.05L40.8,69.81L40.79,69.92L40.16,70.79L39.5,71.3L37.41,67L38.08,66.58L38.45,66.22L38.62,65.81L38.68,65.25L38.68,50.49L38.68,49.4L38.68,49.03L38.68,48.31L36.62,50.23L36.25,49.96L37.09,48.52L37.89,46.88L39.33,43.28L40.45,39.67L40.87,38.01L41.18,36.51Z"/></svg>';
+        mp.insertBefore(art, mp.firstChild);
+      }
       document.getElementById('modalTitle').textContent = zh ? w.zhTitle : w.enTitle;
       document.getElementById('modalMeta').textContent = w.meta;
       document.getElementById('modalDesc').textContent = zh ? w.zhDesc : w.enDesc;
