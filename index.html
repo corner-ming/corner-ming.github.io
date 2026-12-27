@@ -923,7 +923,7 @@
       <aside class="hero-index" aria-label="Studio Index">
         <div class="hero-index-title" id="heroIndexTitle">Archive Index · 2026</div>
         <a class="hero-index-row" href="https://corner-ming.github.io/xiaoming-ledger-releases/">
-          <span data-zh="01 · 小明記帳" data-en="01 · Xiaoming Ledger">01 · 小明記帳</span><span>v7.8.0</span>
+          <span data-zh="01 · 小明記帳" data-en="01 · Xiaoming Ledger">01 · 小明記帳</span><span>v8.0.4</span>
         </a>
         <a class="hero-index-row" href="https://corner-ming.github.io/ele-releases/">
           <span data-zh="02 · 餓了" data-en="02 · Ele">02 · 餓了</span><span>v1.4.1</span>
@@ -956,20 +956,27 @@
         <!-- 01 Xiaoming Ledger -->
         <article class="work" data-category="featured">
           <a class="plate-link" href="https://corner-ming.github.io/xiaoming-ledger-releases/" aria-label="小明記帳">
-            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xiaoming Ledger geometric plate">
+            <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xiaoming Ledger spiral notebook emblem">
               <defs>
                 <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#22211e" />
-                  <stop offset="100%" stop-color="#35312c" />
+                  <stop offset="0%" stop-color="#FAF8F2" />
+                  <stop offset="100%" stop-color="#EFECE3" />
                 </linearGradient>
               </defs>
               <rect width="640" height="400" fill="url(#g1)" />
-              <line x1="72" y1="84" x2="568" y2="84" stroke="#f6f5f0" stroke-opacity="0.14" stroke-width="1" />
-              <line x1="72" y1="316" x2="568" y2="316" stroke="#f6f5f0" stroke-opacity="0.14" stroke-width="1" />
-              <rect x="196" y="128" width="248" height="148" rx="18" fill="#181715" stroke="#f6f5f0" stroke-opacity="0.16" />
-              <rect x="220" y="102" width="166" height="58" rx="10" fill="#c2522b" opacity="0.92" />
-              <rect x="356" y="176" width="102" height="52" rx="26" fill="#2c2925" />
-              <circle cx="386" cy="202" r="10" fill="#d97b59" />
+              <line x1="72" y1="74" x2="568" y2="74" stroke="#3A3936" stroke-opacity="0.10" stroke-width="1" />
+              <line x1="72" y1="326" x2="568" y2="326" stroke="#3A3936" stroke-opacity="0.10" stroke-width="1" />
+              <rect x="218" y="114" width="168" height="156" rx="28" fill="none" stroke="#3A3936" stroke-width="16" />
+              <rect x="256" y="92" width="19" height="44" rx="9.5" fill="#3A3936" />
+              <rect x="294" y="92" width="19" height="44" rx="9.5" fill="#3A3936" />
+              <rect x="332" y="92" width="19" height="44" rx="9.5" fill="#3A3936" />
+              <line x1="252" y1="164" x2="328" y2="164" stroke="#C7C4BC" stroke-width="15" stroke-linecap="round" />
+              <line x1="252" y1="196" x2="314" y2="196" stroke="#C7C4BC" stroke-width="15" stroke-linecap="round" />
+              <line x1="252" y1="228" x2="298" y2="228" stroke="#C7C4BC" stroke-width="15" stroke-linecap="round" />
+              <circle cx="364" cy="236" r="66" fill="#F4F1E8" />
+              <circle cx="364" cy="236" r="58" fill="#F5A623" />
+              <path d="M405,195 A58,58 0 0,1 323,277 Z" fill="#E5921A" />
+              <text x="364" y="257" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="68">$</text>
             </svg>
             <span class="plate-index">01</span>
           </a>
@@ -982,7 +989,8 @@
           <p class="work-sub" data-zh="離線本機優先的極簡記帳與資產管理應用，支援多幣別、發票對獎與淨資產趨勢。" data-en="Local-first expense tracker and asset manager with multi-currency, e-invoice OCR, and net worth insights.">離線本機優先的極簡記帳與資產管理應用，支援多幣別、發票對獎與淨資產趨勢。</p>
           <div class="work-links">
             <a href="https://corner-ming.github.io/xiaoming-ledger-releases/" data-zh="產品頁" data-en="Page">產品頁</a>
-            <a href="https://play.google.com/store/apps/details?id=com.xiaoming.ledger" target="_blank" rel="noopener" data-zh="Google Play（封測中）" data-en="Google Play (Closed Test)">Google Play（封測中）</a>
+            <a href="https://groups.google.com/g/mrcornfriend" target="_blank" rel="noopener" data-zh="1. 加入測試群組" data-en="1. Join Group">1. 加入測試群組</a>
+            <a href="https://play.google.com/apps/testing/com.xiaoming.ledger" target="_blank" rel="noopener" data-zh="2. Google Play 測試下載" data-en="2. Play Test">2. Google Play 測試下載</a>
             <a href="https://corner-ming.github.io/xiaoming-ledger-releases/privacy.html" data-zh="隱私權" data-en="Privacy">隱私權</a>
             <button type="button" onclick="openModal('ledger')" data-zh="詳情" data-en="Inspect">詳情</button>
           </div>
@@ -1210,10 +1218,11 @@
         meta: 'Android · Kotlin / Jetpack Compose · 2026',
         zhDesc: '採取嚴格的離線本機優先架構，支援多帳本、多幣別帳戶換算、台灣電子發票 QR Code 掃描與依期數自動整理的發票對獎箱、淨資產趨勢圖（3M / 6M / 1Y / 3Y / ALL）與桌面小工具。',
         enDesc: 'A strict local-first expense tracker built with Kotlin and Jetpack Compose, offering multi-book & multi-currency support, on-device e-invoice QR scanning, a draw-period Prize Box, and net worth insights across 3M–ALL.',
-        colors: ['#181715', '#35312C', '#C2522B', '#D97B59', '#F6F5F0'],
-        plateBg: 'linear-gradient(135deg, #22211e 0%, #35312c 100%)',
+        colors: ['#FAF8F2', '#3A3936', '#967346', '#5D7A68', '#F5A623'],
+        plateBg: 'linear-gradient(135deg, #FAF8F2 0%, #EFECE3 100%)',
         links: [
-          { zh: 'Google Play（封閉測試中）→', en: 'Google Play (Closed Test) →', href: 'https://play.google.com/store/apps/details?id=com.xiaoming.ledger', ext: true },
+          { zh: '1. 加入測試群組（必填）→', en: '1. Join Google Group (Required) →', href: 'https://groups.google.com/g/mrcornfriend', ext: true },
+          { zh: '2. Google Play 測試下載 →', en: '2. Google Play Testing →', href: 'https://play.google.com/apps/testing/com.xiaoming.ledger', ext: true },
           { zh: '前往產品頁', en: 'App Page', href: 'https://corner-ming.github.io/xiaoming-ledger-releases/' },
           { zh: '隱私權政策', en: 'Privacy Policy', href: 'https://corner-ming.github.io/xiaoming-ledger-releases/privacy.html' },
           { zh: '服務條款', en: 'Terms', href: 'https://corner-ming.github.io/xiaoming-ledger-releases/terms.html' }
