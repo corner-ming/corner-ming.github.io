@@ -731,7 +731,9 @@
       overflow: hidden;
       cursor: pointer;
       touch-action: manipulation;
+      outline: none;
     }
+    .dino-canvas-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     #dinoCanvas {
       display: block;
       width: 100%;
@@ -759,9 +761,13 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes tilePop {
-      0% { transform: scale(0.88); }
-      55% { transform: scale(1.04); }
+    @keyframes tileNew {
+      0% { transform: scale(0.62); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes tileMerge {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.13); }
       100% { transform: scale(1); }
     }
     .hero-eyebrow { animation: heroRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
@@ -784,7 +790,8 @@
     }
     .work .plate-link:hover svg { transform: scale(1.02); }
     .arcade-pane.active { animation: paneIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .g2048-cell[data-v] { animation: tilePop 0.16s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g2048-cell.tile-new { animation: tileNew 0.16s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g2048-cell.tile-merge { animation: tileMerge 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       .reveal { opacity: 1 !important; transform: none !important; }
@@ -807,7 +814,7 @@
       <a class="brand" id="brandLogo" href="#top"><span class="brand-dot"></span><span id="brandText">玉米先生</span></a>
       <div class="nav-center">
         <a href="#archive" id="navWorks" class="active">作品典藏</a>
-        <a href="#arcade" id="navArcade" data-zh="小遊戲" data-en="Arcade">小遊戲</a>
+        <a href="#arcade" id="navArcade" data-zh="隨手玩玩" data-en="Playground">隨手玩玩</a>
         <a href="#principles" id="navPrinciples">設計原則</a>
         <a href="#contact" id="navContact">聯絡</a>
       </div>
@@ -1026,7 +1033,7 @@
 
     <section class="arcade" id="arcade">
       <div class="arcade-head">
-        <h2 class="arcade-title" id="arcadeTitle" data-zh="休息一下 · 小遊戲" data-en="Take a Break · Arcade">休息一下 · 小遊戲</h2>
+        <h2 class="arcade-title" id="arcadeTitle" data-zh="隨手玩玩" data-en="Playground">隨手玩玩</h2>
         <div class="arcade-tabs" role="tablist" aria-label="Mini games">
           <button class="arcade-tab active" type="button" data-game="2048" onclick="switchArcade('2048', this)">2048</button>
           <button class="arcade-tab" type="button" data-game="dino" onclick="switchArcade('dino', this)" data-zh="小恐龍" data-en="Dino Run">小恐龍</button>
@@ -1068,7 +1075,7 @@
             </div>
             <button class="arcade-btn" type="button" onclick="resetDino()" data-zh="重新開始" data-en="Restart">重新開始</button>
           </div>
-          <div class="dino-canvas-wrap" onclick="dinoAction()" aria-label="Dino Runner game">
+          <div class="dino-canvas-wrap" id="dinoWrap" tabindex="0" onclick="dinoAction()" aria-label="Dino Runner game">
             <canvas id="dinoCanvas" width="620" height="210"></canvas>
           </div>
           <div class="arcade-hint" data-zh="按空白鍵 / ↑ 或點擊畫面跳躍，↓ 蹲下閃避飛鳥。" data-en="Press Space / ↑ or tap to jump, ↓ to duck.">按空白鍵 / ↑ 或點擊畫面跳躍，↓ 蹲下閃避飛鳥。</div>
@@ -1344,6 +1351,7 @@
     let activeArcade = '2048';
     function switchArcade(game, btn) {
       activeArcade = game;
+      if (btn && btn.blur) btn.blur();
       document.querySelectorAll('.arcade-tab').forEach(t => t.classList.toggle('active', t === btn));
       document.getElementById('pane2048').classList.toggle('active', game === '2048');
       document.getElementById('paneDino').classList.toggle('active', game === 'dino');
@@ -1351,8 +1359,12 @@
         dinoLastTs = 0;
         drawDino();
         startDinoLoop();
+        const dw = document.getElementById('dinoWrap');
+        if (dw) dw.focus({ preventScroll: true });
       } else {
         stopDinoLoop();
+        const gw = document.getElementById('g2048Wrap');
+        if (gw) gw.focus({ preventScroll: true });
       }
     }
 
@@ -1362,6 +1374,8 @@
     let score2048 = 0;
     let best2048 = parseInt(localStorage.getItem(BEST_2048_KEY) || '0', 10) || 0;
     let touchStart2048 = null;
+    let lastSpawn2048 = null;
+    let lastMerged2048 = new Set();
 
     function spawn2048() {
       const empties = [];
@@ -1370,9 +1384,10 @@
           if (!grid2048[r][c]) empties.push([r, c]);
         }
       }
-      if (!empties.length) return;
+      if (!empties.length) { lastSpawn2048 = null; return; }
       const [r, c] = empties[Math.floor(Math.random() * empties.length)];
       grid2048[r][c] = Math.random() < 0.9 ? 2 : 4;
+      lastSpawn2048 = `${r},${c}`;
     }
 
     function is2048Over() {
@@ -1397,8 +1412,11 @@
           const cell = document.createElement('div');
           cell.className = 'g2048-cell';
           if (v) {
+            const key = `${r},${c}`;
             cell.dataset.v = String(v);
             cell.textContent = String(v);
+            if (lastMerged2048.has(key)) cell.classList.add('tile-merge');
+            else if (lastSpawn2048 === key) cell.classList.add('tile-new');
           }
           board.appendChild(cell);
         }
@@ -1415,9 +1433,11 @@
     function slideRowLeft(row) {
       const arr = row.filter(Boolean);
       const out = [];
+      const mergedIdx = [];
       for (let i = 0; i < arr.length; i++) {
         if (arr[i] === arr[i + 1]) {
           const m = arr[i] * 2;
+          mergedIdx.push(out.length);
           out.push(m);
           score2048 += m;
           i++;
@@ -1426,29 +1446,42 @@
         }
       }
       while (out.length < 4) out.push(0);
-      return out;
+      return { row: out, mergedIdx };
     }
 
     function move2048(dir) {
       const before = JSON.stringify(grid2048);
+      const nextMerged = new Set();
       if (dir === 'left') {
-        grid2048 = grid2048.map(slideRowLeft);
+        grid2048 = grid2048.map((r, ri) => {
+          const res = slideRowLeft(r);
+          res.mergedIdx.forEach(ci => nextMerged.add(`${ri},${ci}`));
+          return res.row;
+        });
       } else if (dir === 'right') {
-        grid2048 = grid2048.map(r => slideRowLeft([...r].reverse()).reverse());
+        grid2048 = grid2048.map((r, ri) => {
+          const res = slideRowLeft([...r].reverse());
+          res.mergedIdx.forEach(ci => nextMerged.add(`${ri},${3 - ci}`));
+          return res.row.reverse();
+        });
       } else if (dir === 'up') {
         for (let c = 0; c < 4; c++) {
           const col = [0,1,2,3].map(r => grid2048[r][c]);
           const res = slideRowLeft(col);
-          for (let r = 0; r < 4; r++) grid2048[r][c] = res[r];
+          res.mergedIdx.forEach(ri => nextMerged.add(`${ri},${c}`));
+          for (let r = 0; r < 4; r++) grid2048[r][c] = res.row[r];
         }
       } else if (dir === 'down') {
         for (let c = 0; c < 4; c++) {
           const col = [3,2,1,0].map(r => grid2048[r][c]);
-          const res = slideRowLeft(col).reverse();
-          for (let r = 0; r < 4; r++) grid2048[r][c] = res[r];
+          const res = slideRowLeft(col);
+          res.mergedIdx.forEach(ri => nextMerged.add(`${3 - ri},${c}`));
+          const rev = res.row.reverse();
+          for (let r = 0; r < 4; r++) grid2048[r][c] = rev[r];
         }
       }
       if (JSON.stringify(grid2048) !== before) {
+        lastMerged2048 = nextMerged;
         spawn2048();
         render2048();
       }
@@ -1457,6 +1490,8 @@
     function reset2048() {
       grid2048 = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
       score2048 = 0;
+      lastMerged2048 = new Set();
+      lastSpawn2048 = null;
       spawn2048();
       spawn2048();
       render2048();
@@ -1528,6 +1563,11 @@
     }
 
     function resetDino() {
+      if (document.activeElement && document.activeElement.tagName === 'BUTTON') {
+        document.activeElement.blur();
+      }
+      const dw = document.getElementById('dinoWrap');
+      if (dw) dw.focus({ preventScroll: true });
       dinoState = 'running';
       dinoScore = 0;
       dinoSpeed = 260;
@@ -1542,6 +1582,8 @@
     }
 
     function dinoAction() {
+      const dw = document.getElementById('dinoWrap');
+      if (dw) dw.focus({ preventScroll: true });
       if (dinoState === 'idle' || dinoState === 'over') {
         resetDino();
         return;
@@ -1725,13 +1767,20 @@
 
     document.addEventListener('keydown', e => {
       if (activeArcade !== 'dino') return;
-      if (e.key === ' ' || e.key === 'ArrowUp') {
-        if (dinoState === 'running' || document.activeElement === document.body) {
-          e.preventDefault();
+      if (e.key !== ' ' && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      const sec = document.getElementById('arcade');
+      const rect = sec ? sec.getBoundingClientRect() : null;
+      const inView = rect ? (rect.top < window.innerHeight && rect.bottom > 0) : false;
+      const focused = document.activeElement && document.activeElement.id === 'dinoWrap';
+      if (dinoState === 'running' || focused || inView) {
+        e.preventDefault();
+        if (e.key === 'ArrowDown') {
+          dinoDuck = true;
+        } else if (!e.repeat) {
           dinoAction();
         }
-      } else if (e.key === 'ArrowDown') {
-        dinoDuck = true;
       }
     });
     document.addEventListener('keyup', e => {
