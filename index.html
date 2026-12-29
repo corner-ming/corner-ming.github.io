@@ -547,6 +547,249 @@
       color: #fff;
     }
 
+    /* Editorial Mini-Arcade (2048 & Dino Runner) */
+    .arcade {
+      border-top: 1px solid var(--line);
+      padding: 64px 0 56px;
+    }
+    .arcade-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .arcade-title {
+      margin: 0;
+      font-family: var(--serif-zh);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .arcade-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+    }
+    .arcade-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .arcade-tab.active {
+      background: var(--text);
+      color: var(--bg);
+    }
+    .arcade-stage {
+      min-height: 368px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--bg-elev);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .arcade-pane {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+    .arcade-pane.active { display: flex; }
+    .arcade-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      max-width: 620px;
+    }
+    .arcade-bar.narrow { max-width: 284px; }
+    .arcade-scores { display: flex; gap: 10px; }
+    .arcade-score-box {
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      min-width: 62px;
+      text-align: center;
+    }
+    .arcade-score-box small { display: block; font-size: 9.5px; color: var(--subtle); letter-spacing: 0.05em; }
+    .arcade-score-box strong { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .arcade-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .arcade-btn:hover { background: var(--surface); border-color: var(--muted); }
+    .arcade-hint { font-size: 11.5px; color: var(--subtle); text-align: center; min-height: 18px; }
+
+    /* 2048 Board */
+    .g2048-wrap { position: relative; outline: none; border-radius: 14px; }
+    .g2048-wrap:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+    .g2048-board {
+      width: 284px;
+      height: 284px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 8px;
+      padding: 8px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      touch-action: none;
+      user-select: none;
+    }
+    .g2048-cell {
+      border-radius: 9px;
+      background: rgba(128, 124, 114, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      transition: transform 0.1s ease, background 0.14s ease;
+    }
+    .g2048-cell[data-v="2"]    { background: #f0ece2; color: #3a3832; }
+    .g2048-cell[data-v="4"]    { background: #e6dfd0; color: #3a3832; }
+    .g2048-cell[data-v="8"]    { background: #d4b499; color: #fff; }
+    .g2048-cell[data-v="16"]   { background: #c7916f; color: #fff; }
+    .g2048-cell[data-v="32"]   { background: #b87358; color: #fff; }
+    .g2048-cell[data-v="64"]   { background: #a85a45; color: #fff; }
+    .g2048-cell[data-v="128"]  { background: #8c9e8d; color: #fff; font-size: 18px; }
+    .g2048-cell[data-v="256"]  { background: #6e8674; color: #fff; font-size: 18px; }
+    .g2048-cell[data-v="512"]  { background: #5d7a68; color: #fff; font-size: 18px; }
+    .g2048-cell[data-v="1024"] { background: #557187; color: #fff; font-size: 15px; }
+    .g2048-cell[data-v="2048"] { background: #967346; color: #fff; font-size: 15px; }
+    html[data-theme="dark"] .g2048-cell { background: rgba(255, 255, 255, 0.06); }
+    html[data-theme="dark"] .g2048-cell[data-v="2"] { background: #2c2b27; color: #eceae3; }
+    html[data-theme="dark"] .g2048-cell[data-v="4"] { background: #3b372f; color: #f5f2ea; }
+    .g2048-over {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: rgba(246, 245, 240, 0.84);
+      backdrop-filter: blur(3px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    html[data-theme="dark"] .g2048-over { background: rgba(16, 16, 15, 0.84); }
+    .g2048-over.show { display: flex; }
+    .g2048-dpad {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .g2048-dpad button {
+      width: 36px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .g2048-dpad button:hover { background: var(--surface); }
+
+    /* Dino Runner Canvas */
+    .dino-canvas-wrap {
+      width: 100%;
+      max-width: 620px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    #dinoCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 620 / 210;
+    }
+
+    /* Editorial Motion & Scroll-Reveal System */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes paneIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes tilePop {
+      0% { transform: scale(0.88); }
+      55% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .hero-eyebrow { animation: heroRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
+    .hero h1 { animation: heroRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.10s both; }
+    .hero-desc { animation: heroRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    .hero-actions { animation: heroRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+    .hero-index { animation: heroRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .work.reveal:nth-child(even) { transition-delay: 0.06s; }
+    .note-row.reveal:nth-child(2) { transition-delay: 0.08s; }
+    .note-row.reveal:nth-child(3) { transition-delay: 0.16s; }
+    .work .plate-link svg {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .work .plate-link:hover svg { transform: scale(1.02); }
+    .arcade-pane.active { animation: paneIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .g2048-cell[data-v] { animation: tilePop 0.16s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
     @media (max-width: 820px) {
       .hero { grid-template-columns: 1fr; padding: 108px 0 48px; gap: 36px; }
       .hero-index { padding-left: 0; border-left: none; }
@@ -558,11 +801,13 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%23F9F8F3'/%3E%3Cpath d='M31.5,35.5 L31,32.5 C30.6,30.3 32.1,28.4 34.3,28 L63.5,23.5 C65.8,23.1 67.9,24.6 68.3,26.9 L69.8,35.5 Z' fill='%23E85D22'/%3E%3Crect x='27.5' y='35.5' width='24' height='42' rx='8.5' fill='none' stroke='%231E1D1B' stroke-width='5.4'/%3E%3Cline x1='35.5' y1='56.5' x2='43.5' y2='56.5' stroke='%231E1D1B' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M43,35.5 L67,35.5 C71.7,35.5 75.5,39.3 75.5,44 L75.5,69 C75.5,73.7 71.7,77.5 67,77.5 L43,77.5' fill='none' stroke='%231E1D1B' stroke-width='5.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='58.5' y='48.5' width='22' height='16' rx='8' fill='%23F9F8F3' stroke='%231E1D1B' stroke-width='5.4'/%3E%3Ccircle cx='66.5' cy='56.5' r='3.8' fill='%23E85D22'/%3E%3C/svg%3E" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="nav-shell">
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" id="brandLogo" href="#top"><span class="brand-dot"></span><span id="brandText">玉米先生</span></a>
       <div class="nav-center">
         <a href="#archive" id="navWorks" class="active">作品典藏</a>
+        <a href="#arcade" id="navArcade" data-zh="小遊戲" data-en="Arcade">小遊戲</a>
         <a href="#principles" id="navPrinciples">設計原則</a>
         <a href="#contact" id="navContact">聯絡</a>
       </div>
@@ -577,7 +822,7 @@
   <div class="container" id="top">
     <section class="hero" id="hero">
       <div>
-        <div class="hero-eyebrow">Personal Archive · Android Utilities</div>
+        <div class="hero-eyebrow" id="heroEyebrow" data-zh="一個只會對 AI 許願的大學生" data-en="Powered with Antigravity">一個只會對 AI 許願的大學生</div>
         <h1 id="heroTitle">安靜、克制，<br />把資料留給自己的日常工具。</h1>
         <p class="hero-desc" id="heroDesc">這裡收錄玉米先生獨立開發的 Android 應用程式。以離線本機優先為基礎，捨去冗餘裝飾，讓每一次開啟都保持清晰與效率。</p>
         <div class="hero-actions">
@@ -779,6 +1024,58 @@
       </div>
     </section>
 
+    <section class="arcade" id="arcade">
+      <div class="arcade-head">
+        <h2 class="arcade-title" id="arcadeTitle" data-zh="休息一下 · 小遊戲" data-en="Take a Break · Arcade">休息一下 · 小遊戲</h2>
+        <div class="arcade-tabs" role="tablist" aria-label="Mini games">
+          <button class="arcade-tab active" type="button" data-game="2048" onclick="switchArcade('2048', this)">2048</button>
+          <button class="arcade-tab" type="button" data-game="dino" onclick="switchArcade('dino', this)" data-zh="小恐龍" data-en="Dino Run">小恐龍</button>
+        </div>
+      </div>
+
+      <div class="arcade-stage">
+        <!-- 2048 -->
+        <div class="arcade-pane active" id="pane2048">
+          <div class="arcade-bar narrow">
+            <div class="arcade-scores">
+              <div class="arcade-score-box"><small data-zh="分數" data-en="SCORE">分數</small><strong id="g2048Score">0</strong></div>
+              <div class="arcade-score-box"><small data-zh="最高分" data-en="BEST">最高分</small><strong id="g2048Best">0</strong></div>
+            </div>
+            <button class="arcade-btn" type="button" onclick="reset2048()" data-zh="重新開始" data-en="Restart">重新開始</button>
+          </div>
+          <div class="g2048-wrap" id="g2048Wrap" tabindex="0" aria-label="2048 game board">
+            <div class="g2048-board" id="g2048Board"></div>
+            <div class="g2048-over" id="g2048Over">
+              <span data-zh="遊戲結束" data-en="Game Over">遊戲結束</span>
+              <button class="arcade-btn" type="button" onclick="reset2048()" data-zh="再玩一次" data-en="Play Again">再玩一次</button>
+            </div>
+          </div>
+          <div class="g2048-dpad" aria-label="2048 direction controls">
+            <button type="button" onclick="move2048('left')" aria-label="Left">←</button>
+            <button type="button" onclick="move2048('up')" aria-label="Up">↑</button>
+            <button type="button" onclick="move2048('down')" aria-label="Down">↓</button>
+            <button type="button" onclick="move2048('right')" aria-label="Right">→</button>
+          </div>
+          <div class="arcade-hint" data-zh="點擊棋盤後可用方向鍵／WASD，或直接在棋盤上滑動。" data-en="Click the board to use arrow keys / WASD, or swipe.">點擊棋盤後可用方向鍵／WASD，或直接在棋盤上滑動。</div>
+        </div>
+
+        <!-- Dino Runner -->
+        <div class="arcade-pane" id="paneDino">
+          <div class="arcade-bar">
+            <div class="arcade-scores">
+              <div class="arcade-score-box"><small data-zh="分數" data-en="SCORE">分數</small><strong id="dinoScore">00000</strong></div>
+              <div class="arcade-score-box"><small data-zh="最高分" data-en="HI">最高分</small><strong id="dinoBest">00000</strong></div>
+            </div>
+            <button class="arcade-btn" type="button" onclick="resetDino()" data-zh="重新開始" data-en="Restart">重新開始</button>
+          </div>
+          <div class="dino-canvas-wrap" onclick="dinoAction()" aria-label="Dino Runner game">
+            <canvas id="dinoCanvas" width="620" height="210"></canvas>
+          </div>
+          <div class="arcade-hint" data-zh="按空白鍵 / ↑ 或點擊畫面跳躍，↓ 蹲下閃避飛鳥。" data-en="Press Space / ↑ or tap to jump, ↓ to duck.">按空白鍵 / ↑ 或點擊畫面跳躍，↓ 蹲下閃避飛鳥。</div>
+        </div>
+      </div>
+    </section>
+
     <section class="notes" id="principles">
       <div class="notes-label" id="principlesLabel">設計原則</div>
       <div class="note-list">
@@ -789,8 +1086,8 @@
         </div>
         <div class="note-row">
           <span class="note-num">02</span>
-          <strong data-zh="資料自由與隱私" data-en="Data Freedom &amp; Privacy">資料自由與隱私</strong>
-          <p data-zh="不植入廣告 SDK 或行為分析追蹤，讓日常工具維持安靜且值得信任。" data-en="No ad SDKs or behavioral analytics—just quiet, trustworthy everyday software.">不植入廣告 SDK 或行為分析追蹤，讓日常工具維持安靜且值得信任。</p>
+          <strong data-zh="資料自由與選擇權" data-en="Data Freedom &amp; Portability">資料自由與選擇權</strong>
+          <p data-zh="不綁架格式、不設匯出門檻，所有紀錄皆可隨時完整帶走，把資料的主控權還給使用者。" data-en="Open export with no format lock-in—your records remain portable and firmly in your own hands.">不綁架格式、不設匯出門檻，所有紀錄皆可隨時完整帶走，把資料的主控權還給使用者。</p>
         </div>
         <div class="note-row">
           <span class="note-num">03</span>
@@ -924,6 +1221,7 @@
         localStorage.setItem('mrcorn_theme', 'dark');
       }
       updateThemeBtn();
+      if (typeof drawDino === 'function') drawDino();
     }
 
     function setLang(lang) {
@@ -967,6 +1265,7 @@
       });
       if (currentWorkKey) renderModal(currentWorkKey);
       updateThemeBtn();
+      if (typeof drawDino === 'function') drawDino();
     }
 
     function filterWorks(cat, btn) {
@@ -1040,6 +1339,448 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') closeModal();
     });
+
+    // ---- Editorial Mini-Arcade: 2048 & Dino Runner ----
+    let activeArcade = '2048';
+    function switchArcade(game, btn) {
+      activeArcade = game;
+      document.querySelectorAll('.arcade-tab').forEach(t => t.classList.toggle('active', t === btn));
+      document.getElementById('pane2048').classList.toggle('active', game === '2048');
+      document.getElementById('paneDino').classList.toggle('active', game === 'dino');
+      if (game === 'dino') {
+        dinoLastTs = 0;
+        drawDino();
+        startDinoLoop();
+      } else {
+        stopDinoLoop();
+      }
+    }
+
+    // --- 2048 ---
+    const BEST_2048_KEY = 'mrcorn_2048_best';
+    let grid2048 = [];
+    let score2048 = 0;
+    let best2048 = parseInt(localStorage.getItem(BEST_2048_KEY) || '0', 10) || 0;
+    let touchStart2048 = null;
+
+    function spawn2048() {
+      const empties = [];
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          if (!grid2048[r][c]) empties.push([r, c]);
+        }
+      }
+      if (!empties.length) return;
+      const [r, c] = empties[Math.floor(Math.random() * empties.length)];
+      grid2048[r][c] = Math.random() < 0.9 ? 2 : 4;
+    }
+
+    function is2048Over() {
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const v = grid2048[r][c];
+          if (!v) return false;
+          if (c < 3 && grid2048[r][c + 1] === v) return false;
+          if (r < 3 && grid2048[r + 1][c] === v) return false;
+        }
+      }
+      return true;
+    }
+
+    function render2048() {
+      const board = document.getElementById('g2048Board');
+      if (!board) return;
+      board.innerHTML = '';
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const v = grid2048[r][c];
+          const cell = document.createElement('div');
+          cell.className = 'g2048-cell';
+          if (v) {
+            cell.dataset.v = String(v);
+            cell.textContent = String(v);
+          }
+          board.appendChild(cell);
+        }
+      }
+      document.getElementById('g2048Score').textContent = String(score2048);
+      if (score2048 > best2048) {
+        best2048 = score2048;
+        localStorage.setItem(BEST_2048_KEY, String(best2048));
+      }
+      document.getElementById('g2048Best').textContent = String(best2048);
+      document.getElementById('g2048Over').classList.toggle('show', is2048Over());
+    }
+
+    function slideRowLeft(row) {
+      const arr = row.filter(Boolean);
+      const out = [];
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === arr[i + 1]) {
+          const m = arr[i] * 2;
+          out.push(m);
+          score2048 += m;
+          i++;
+        } else {
+          out.push(arr[i]);
+        }
+      }
+      while (out.length < 4) out.push(0);
+      return out;
+    }
+
+    function move2048(dir) {
+      const before = JSON.stringify(grid2048);
+      if (dir === 'left') {
+        grid2048 = grid2048.map(slideRowLeft);
+      } else if (dir === 'right') {
+        grid2048 = grid2048.map(r => slideRowLeft([...r].reverse()).reverse());
+      } else if (dir === 'up') {
+        for (let c = 0; c < 4; c++) {
+          const col = [0,1,2,3].map(r => grid2048[r][c]);
+          const res = slideRowLeft(col);
+          for (let r = 0; r < 4; r++) grid2048[r][c] = res[r];
+        }
+      } else if (dir === 'down') {
+        for (let c = 0; c < 4; c++) {
+          const col = [3,2,1,0].map(r => grid2048[r][c]);
+          const res = slideRowLeft(col).reverse();
+          for (let r = 0; r < 4; r++) grid2048[r][c] = res[r];
+        }
+      }
+      if (JSON.stringify(grid2048) !== before) {
+        spawn2048();
+        render2048();
+      }
+    }
+
+    function reset2048() {
+      grid2048 = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+      score2048 = 0;
+      spawn2048();
+      spawn2048();
+      render2048();
+    }
+
+    const wrap2048 = document.getElementById('g2048Wrap');
+    if (wrap2048) {
+      wrap2048.addEventListener('pointerdown', e => {
+        wrap2048.focus({ preventScroll: true });
+        touchStart2048 = [e.clientX, e.clientY];
+      });
+      wrap2048.addEventListener('pointerup', e => {
+        if (!touchStart2048) return;
+        const dx = e.clientX - touchStart2048[0];
+        const dy = e.clientY - touchStart2048[1];
+        touchStart2048 = null;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+        if (Math.abs(dx) > Math.abs(dy)) move2048(dx > 0 ? 'right' : 'left');
+        else move2048(dy > 0 ? 'down' : 'up');
+      });
+      wrap2048.addEventListener('keydown', e => {
+        const map = { ArrowLeft:'left', ArrowRight:'right', ArrowUp:'up', ArrowDown:'down', a:'left', d:'right', w:'up', s:'down', A:'left', D:'right', W:'up', S:'down' };
+        if (map[e.key]) {
+          e.preventDefault();
+          move2048(map[e.key]);
+        }
+      });
+    }
+
+    // --- Dino Runner ---
+    const BEST_DINO_KEY = 'mrcorn_dino_best';
+    const dinoCanvas = document.getElementById('dinoCanvas');
+    const dctx = dinoCanvas ? dinoCanvas.getContext('2d') : null;
+    const DINO_GROUND = 172;
+    let dinoBest = parseInt(localStorage.getItem(BEST_DINO_KEY) || '0', 10) || 0;
+    let dinoState = 'idle'; // idle | running | over
+    let dinoRaf = null;
+    let dinoLastTs = 0;
+    let dinoScore = 0;
+    let dinoSpeed = 260;
+    let dinoDist = 0;
+    let dinoSpawnCd = 1.1;
+    let dinoDuck = false;
+    let dinoObj = { x: 56, y: DINO_GROUND - 34, w: 26, h: 34, vy: 0, onGround: true, leg: 0 };
+    let dinoObs = [];
+    let dinoClouds = [{ x: 140, y: 42 }, { x: 380, y: 58 }, { x: 540, y: 34 }];
+
+    function dinoColors() {
+      const cs = getComputedStyle(document.documentElement);
+      return {
+        bg: cs.getPropertyValue('--bg').trim() || '#f6f5f0',
+        ink: cs.getPropertyValue('--text').trim() || '#1c1c1b',
+        muted: cs.getPropertyValue('--subtle').trim() || '#8b8880',
+        accent: cs.getPropertyValue('--accent').trim() || '#967346',
+        line: cs.getPropertyValue('--line-strong').trim() || 'rgba(28,28,27,0.22)'
+      };
+    }
+
+    function updateDinoHud() {
+      const s = Math.floor(dinoScore);
+      if (s > dinoBest) {
+        dinoBest = s;
+        localStorage.setItem(BEST_DINO_KEY, String(dinoBest));
+      }
+      const sEl = document.getElementById('dinoScore');
+      const bEl = document.getElementById('dinoBest');
+      if (sEl) sEl.textContent = String(s).padStart(5, '0');
+      if (bEl) bEl.textContent = String(dinoBest).padStart(5, '0');
+    }
+
+    function resetDino() {
+      dinoState = 'running';
+      dinoScore = 0;
+      dinoSpeed = 260;
+      dinoDist = 0;
+      dinoSpawnCd = 1.0;
+      dinoDuck = false;
+      dinoObs = [];
+      dinoObj = { x: 56, y: DINO_GROUND - 34, w: 26, h: 34, vy: 0, onGround: true, leg: 0 };
+      dinoLastTs = 0;
+      updateDinoHud();
+      startDinoLoop();
+    }
+
+    function dinoAction() {
+      if (dinoState === 'idle' || dinoState === 'over') {
+        resetDino();
+        return;
+      }
+      if (dinoObj.onGround) {
+        dinoObj.vy = -490;
+        dinoObj.onGround = false;
+      }
+    }
+
+    function drawDinoSprite(ctx, d, c) {
+      ctx.fillStyle = c.ink;
+      if (dinoDuck && d.onGround) {
+        // Low crouch silhouette
+        ctx.fillRect(d.x, d.y + 14, 34, 13);
+        ctx.fillRect(d.x + 22, d.y + 9, 14, 10);
+        ctx.fillStyle = c.bg;
+        ctx.fillRect(d.x + 31, d.y + 12, 2.5, 2.5);
+        ctx.fillStyle = c.ink;
+        const step = Math.floor(d.leg) % 2;
+        ctx.fillRect(d.x + (step ? 6 : 12), d.y + 27, 4, 7);
+        ctx.fillRect(d.x + (step ? 18 : 24), d.y + 27, 4, 7);
+        return;
+      }
+      // Head
+      ctx.fillRect(d.x + 11, d.y, 17, 13);
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(d.x + 21, d.y + 3, 2.8, 2.8);
+      ctx.fillStyle = c.ink;
+      // Neck & torso
+      ctx.fillRect(d.x + 6, d.y + 12, 16, 15);
+      // Tail
+      ctx.fillRect(d.x, d.y + 14, 7, 7);
+      // Tiny arm
+      ctx.fillRect(d.x + 22, d.y + 17, 4, 3);
+      // Legs
+      const step = d.onGround ? Math.floor(d.leg) % 2 : 0;
+      if (step === 0) {
+        ctx.fillRect(d.x + 8, d.y + 27, 4, 7);
+        ctx.fillRect(d.x + 16, d.y + 27, 4, 5);
+      } else {
+        ctx.fillRect(d.x + 8, d.y + 27, 4, 5);
+        ctx.fillRect(d.x + 16, d.y + 27, 4, 7);
+      }
+    }
+
+    function drawDino() {
+      if (!dctx) return;
+      const c = dinoColors();
+      dctx.fillStyle = c.bg;
+      dctx.fillRect(0, 0, 620, 210);
+
+      // Subtle clouds
+      dctx.fillStyle = c.line;
+      dinoClouds.forEach(cl => {
+        dctx.fillRect(cl.x, cl.y, 38, 6);
+        dctx.fillRect(cl.x + 8, cl.y - 5, 22, 5);
+      });
+
+      // Ground horizon
+      dctx.fillStyle = c.line;
+      dctx.fillRect(0, DINO_GROUND, 620, 1.5);
+      for (let i = 0; i < 18; i++) {
+        const px = ((i * 44 - (dinoDist * 0.9)) % 660 + 660) % 660 - 20;
+        dctx.fillRect(px, DINO_GROUND + 6 + (i % 3) * 3, 6 + (i % 4) * 3, 1.5);
+      }
+
+      // Obstacles
+      dinoObs.forEach(o => {
+        if (o.kind === 'bird') {
+          dctx.fillStyle = c.accent;
+          const flap = Math.floor(dinoDist / 22) % 2 === 0;
+          dctx.fillRect(o.x, o.y + 5, 24, 6);
+          dctx.fillRect(o.x + 8, o.y + (flap ? 0 : 9), 8, 6);
+          dctx.fillRect(o.x - 4, o.y + 6, 5, 3);
+        } else {
+          dctx.fillStyle = c.ink;
+          dctx.fillRect(o.x + o.w * 0.3, o.y, o.w * 0.4, o.h);
+          dctx.fillRect(o.x, o.y + 9, o.w * 0.35, 5);
+          dctx.fillRect(o.x, o.y + 4, 4, 9);
+          dctx.fillRect(o.x + o.w * 0.65, o.y + 13, o.w * 0.35, 5);
+          dctx.fillRect(o.x + o.w - 4, o.y + 7, 4, 10);
+        }
+      });
+
+      drawDinoSprite(dctx, dinoObj, c);
+
+      // Center prompt overlay
+      const zh = currentLang === 'zh';
+      if (dinoState === 'idle') {
+        dctx.fillStyle = c.muted;
+        dctx.font = '600 13px Inter, "Noto Sans TC", sans-serif';
+        dctx.textAlign = 'center';
+        dctx.fillText(zh ? '點擊畫面或按空白鍵開始奔跑' : 'Tap or press Space to start', 310, 96);
+      } else if (dinoState === 'over') {
+        dctx.fillStyle = c.ink;
+        dctx.font = '700 16px Inter, "Noto Sans TC", sans-serif';
+        dctx.textAlign = 'center';
+        dctx.fillText(zh ? '遊戲結束' : 'GAME OVER', 310, 88);
+        dctx.fillStyle = c.muted;
+        dctx.font = '500 12px Inter, "Noto Sans TC", sans-serif';
+        dctx.fillText(zh ? '點擊畫面或按空白鍵再玩一次' : 'Tap or press Space to play again', 310, 110);
+      }
+    }
+
+    function stepDino(ts) {
+      if (activeArcade !== 'dino' || document.hidden) {
+        dinoRaf = null;
+        return;
+      }
+      if (!dinoLastTs) dinoLastTs = ts;
+      const dt = Math.min(0.05, (ts - dinoLastTs) / 1000);
+      dinoLastTs = ts;
+
+      if (dinoState === 'running') {
+        dinoSpeed = Math.min(520, dinoSpeed + dt * 11);
+        dinoDist += dinoSpeed * dt;
+        dinoScore += dt * 10 * (dinoSpeed / 260);
+        dinoObj.leg += dt * 11;
+
+        dinoObj.vy += 1450 * dt;
+        dinoObj.y += dinoObj.vy * dt;
+        const floorY = DINO_GROUND - 34;
+        if (dinoObj.y >= floorY) {
+          dinoObj.y = floorY;
+          dinoObj.vy = 0;
+          dinoObj.onGround = true;
+        }
+
+        dinoClouds.forEach(cl => {
+          cl.x -= dinoSpeed * 0.14 * dt;
+          if (cl.x < -50) { cl.x = 640 + Math.random() * 60; cl.y = 28 + Math.random() * 44; }
+        });
+
+        dinoSpawnCd -= dt;
+        if (dinoSpawnCd <= 0) {
+          if (dinoScore > 120 && Math.random() < 0.28) {
+            dinoObs.push({ kind: 'bird', x: 640, y: DINO_GROUND - (Math.random() < 0.5 ? 52 : 28), w: 24, h: 14 });
+          } else {
+            const tall = Math.random() < 0.55;
+            const w = tall ? 18 : 24;
+            const h = tall ? 38 : 26;
+            dinoObs.push({ kind: 'cactus', x: 640, y: DINO_GROUND - h, w, h });
+          }
+          dinoSpawnCd = Math.max(0.62, 1.38 - dinoSpeed / 680) + Math.random() * 0.55;
+        }
+
+        dinoObs.forEach(o => { o.x -= dinoSpeed * dt; });
+        dinoObs = dinoObs.filter(o => o.x + o.w > -20);
+
+        // Forgiving hitbox
+        const hx = dinoObj.x + 5;
+        const hy = dinoDuck && dinoObj.onGround ? dinoObj.y + 15 : dinoObj.y + 4;
+        const hw = dinoDuck && dinoObj.onGround ? 24 : 17;
+        const hh = dinoDuck && dinoObj.onGround ? 18 : 28;
+        for (const o of dinoObs) {
+          if (hx < o.x + o.w - 3 && hx + hw > o.x + 3 && hy < o.y + o.h - 3 && hy + hh > o.y + 3) {
+            dinoState = 'over';
+            break;
+          }
+        }
+        updateDinoHud();
+      }
+
+      drawDino();
+      dinoRaf = requestAnimationFrame(stepDino);
+    }
+
+    function startDinoLoop() {
+      if (!dinoRaf && dinoState === 'running') {
+        dinoRaf = requestAnimationFrame(stepDino);
+      }
+    }
+
+    function stopDinoLoop() {
+      if (dinoRaf) {
+        cancelAnimationFrame(dinoRaf);
+        dinoRaf = null;
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (activeArcade !== 'dino') return;
+      if (e.key === ' ' || e.key === 'ArrowUp') {
+        if (dinoState === 'running' || document.activeElement === document.body) {
+          e.preventDefault();
+          dinoAction();
+        }
+      } else if (e.key === 'ArrowDown') {
+        dinoDuck = true;
+      }
+    });
+    document.addEventListener('keyup', e => {
+      if (e.key === 'ArrowDown') dinoDuck = false;
+    });
+
+    reset2048();
+    updateDinoHud();
+    drawDino();
+
+    // Reading progress bar + scroll-reveal + nav scroll-spy
+    const progressEl = document.getElementById('scrollProgress');
+    const spySections = ['archive', 'arcade', 'principles', 'contact']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+    const navLinks = Array.from(document.querySelectorAll('.nav-center a[href^="#"]'));
+    function onScrollEffects() {
+      if (progressEl) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressEl.style.width = `${pct}%`;
+      }
+      if (spySections.length && navLinks.length) {
+        const pivot = window.scrollY + 180;
+        let currentId = spySections[0].id;
+        for (const sec of spySections) {
+          if (sec.offsetTop <= pivot) currentId = sec.id;
+        }
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`));
+      }
+    }
+    window.addEventListener('scroll', onScrollEffects, { passive: true });
+    onScrollEffects();
+
+    const revealTargets = document.querySelectorAll('.work, .arcade-head, .arcade-stage, .notes-label, .note-row, .contact');
+    revealTargets.forEach(el => el.classList.add('reveal'));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.10 });
+      revealTargets.forEach(el => io.observe(el));
+    } else {
+      revealTargets.forEach(el => el.classList.add('in'));
+    }
 
     updateThemeBtn();
   </script>
