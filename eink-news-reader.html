@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="墨水新聞（EinkNews）— Android 墨水屏極簡新聞閱讀器" />
-  <meta property="og:description" content="v1.1 · 約 60 KB 超輕量、無廣告、免 Root，新增模擬 256 灰階抖動、5 段字級排版與離線快取。" />
+  <meta property="og:description" content="v1.2 · 約 70 KB 超輕量、無廣告、免 Root，新增雜誌風/報紙風切換、沉浸式點擊翻頁、WebView 防閃爍與 GitHub 自動更新。" />
   <meta property="og:url" content="https://corner-ming.github.io/eink-news-reader.html" />
   <style>
     :root {
@@ -126,11 +126,11 @@
   <div class="container">
     <section class="hero" id="hero">
       <div>
-        <div class="hero-eyebrow">Android 8.0+ · ~60 KB · v1.1 · Ad-Free</div>
+        <div class="hero-eyebrow">Android 8.0+ · ~70 KB · v1.2 · Ad-Free</div>
         <h1 id="heroTitle">墨水新聞</h1>
-        <p class="hero-desc" id="heroDesc">專為 Android 墨水屏電子書閱讀器打造的超輕量（約 60 KB）、無廣告、免 Root 極簡新聞閱讀器。支援純黑白零動畫翻頁、模擬 256 灰階照片抖動、5 段標題字級排版、離線快取與自訂 RSS 管理。</p>
+        <p class="hero-desc" id="heroDesc">專為 Android 墨水屏電子書閱讀器打造的超輕量（約 70 KB）、無廣告、免 Root 極簡新聞閱讀器。支援雜誌風/報紙風切換、沉浸式點擊翻頁、模擬 256 灰階照片抖動、5 段標題字級排版、離線快取、WebView 防閃爍與 GitHub 自動更新。</p>
         <div class="hero-actions">
-          <a class="text-link" id="ctaDownload" href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK/releases/latest" target="_blank" rel="noopener">下載 v1.1 APK</a>
+          <a class="text-link" id="ctaDownload" href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK/releases/latest/download/eink-news.apk" download>下載 v1.2 APK</a>
           <a class="text-link subtle" href="https://github.com/corner-ming/Universal-Android-8.0-E-Ink-news-reader-APK" target="_blank" rel="noopener">GitHub 專案頁</a>
         </div>
       </div>
@@ -225,7 +225,7 @@
 
     <footer>
       <span id="footerCopy">© 2026 玉米先生 · 墨水新聞</span>
-      <span>Android 8.0+ · E-Ink · v1.1</span>
+      <span>Android 8.0+ · E-Ink · v1.2</span>
     </footer>
   </div>
 
@@ -246,7 +246,7 @@
       document.getElementById('heroDesc').textContent = zh
         ? '專為 Android 墨水屏電子書閱讀器打造的超輕量（約 60 KB）、無廣告、免 Root 極簡新聞閱讀器。支援純黑白零動畫翻頁、模擬 256 灰階照片抖動、5 段標題字級排版、離線快取與自訂 RSS 管理。'
         : 'Ultra-lightweight (~60 KB), ad-free, root-free news reader for Android 8.0+ E-Ink e-readers, featuring simulated 256-level grayscale dithering, 5 headline sizes, background offline cache, and custom RSS management.';
-      document.getElementById('ctaDownload').textContent = zh ? '下載 v1.1 APK' : 'Download v1.1 APK';
+      document.getElementById('ctaDownload').textContent = zh ? '下載 v1.2 APK' : 'Download v1.2 APK';
       document.getElementById('featuresLabel').textContent = zh ? '核心特色' : 'Highlights';
       document.getElementById('channelsLabel').textContent = zh ? '內建頻道' : 'Built-in Feeds';
       document.getElementById('paletteLabel').textContent = zh ? '視覺色票' : 'Color Palette';
